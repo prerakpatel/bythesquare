@@ -3,11 +3,17 @@
 // actually did. Spoiler-free by construction: it's built from counts, flags
 // and an anonymous order of events, never a word.
 //
-// It goes out two ways: stacked text for messages, and a 1080x1350 card
-// image (Instagram post size, reads well in a chat too) drawn on a canvas.
+// It goes out two ways: stacked text for messages, and a 1080x1920 (9:16)
+// card image drawn on a canvas: full-screen on Instagram Stories/Reels,
+// and it still reads in a chat.
 
 export const CARD_W = 1080;
-export const CARD_H = 1350;
+export const CARD_H = 1920;
+// The design is laid out on a 1080x1350 block, placed inside the 9:16
+// canvas so it clears Instagram Story/Reel chrome (top bar, bottom tools)
+// and survives a 4:5 feed crop; the rest is plain background.
+const BLOCK_H = 1350;
+const BLOCK_Y = 250;
 
 const C = {
   bone: '#EDE8DF',
@@ -219,6 +225,7 @@ export async function drawShareCard(canvas, r, { dark = false } = {}) {
 
   ctx.fillStyle = P.bg;
   ctx.fillRect(0, 0, CARD_W, CARD_H);
+  ctx.translate(0, BLOCK_Y);
 
   // Wordmark and day
   ctx.fillStyle = P.text;
@@ -353,10 +360,10 @@ export async function drawShareCard(canvas, r, { dark = false } = {}) {
       ctx.strokeStyle = P.cross;
       ctx.stroke();
     } else {
-      ctx.font = `36px ${F.emoji}`;
+      ctx.font = `42px ${F.emoji}`;
       ctx.textAlign = 'center';
       ctx.fillStyle = C.charcoal;
-      ctx.fillText('💡', x, y + 13);
+      ctx.fillText('💡', x, y + 15);
     }
   });
 
@@ -404,9 +411,9 @@ export async function drawShareCard(canvas, r, { dark = false } = {}) {
   const fw = ctx.measureText(a + b).width;
   ctx.textAlign = 'left';
   ctx.fillStyle = P.soft;
-  ctx.fillText(a, cx - fw / 2, CARD_H - 70);
+  ctx.fillText(a, cx - fw / 2, BLOCK_H - 70);
   ctx.fillStyle = P.link;
-  ctx.fillText(b, cx - fw / 2 + ctx.measureText(a).width, CARD_H - 70);
+  ctx.fillText(b, cx - fw / 2 + ctx.measureText(a).width, BLOCK_H - 70);
 
   return canvas;
 }
