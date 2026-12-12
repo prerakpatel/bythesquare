@@ -33,6 +33,21 @@ const C = {
   muted: '#a39c93',
 };
 
+// The card's paper and ink, by mode. Medal faces, coral pieces and sticker
+// colors are the same in both.
+const INK = {
+  light: {
+    bg: C.bone, text: C.charcoal, ink: C.ink, soft: C.soft, muted: C.muted,
+    edge: C.charcoal, shadow: C.charcoal, dashed: C.dashed, chip: '#fff', cross: C.charcoal,
+    link: C.coralDeep, stickerShadow: 'rgba(26,26,26,0.15)',
+  },
+  dark: {
+    bg: '#1B1713', text: '#F3ECE0', ink: '#EFE7DA', soft: '#BDB09C', muted: '#948878',
+    edge: 'rgba(239,231,218,0.32)', shadow: '#0B0806', dashed: '#5E5243', chip: '#3B322A', cross: '#F3ECE0',
+    link: '#FF9A7C', stickerShadow: 'rgba(0,0,0,0.45)',
+  },
+};
+
 const F = {
   display: '"Alfa Slab One", Rockwell, serif',
   slab: '"Zilla Slab", Rockwell, serif',
@@ -196,7 +211,10 @@ async function ensureFonts() {
   }
 }
 
-export async function drawShareCard(canvas, r) {
+// `dark` draws the night version, matching the game's dark mode: the
+// stickers, medal and coral pieces stay the same; the paper and ink flip.
+export async function drawShareCard(canvas, r, { dark = false } = {}) {
+  const P = dark ? INK.dark : INK.light;
   await ensureFonts();
   canvas.width = CARD_W;
   canvas.height = CARD_H;
@@ -205,12 +223,12 @@ export async function drawShareCard(canvas, r) {
   ctx.textBaseline = 'alphabetic';
   ctx.lineJoin = 'round';
 
-  ctx.fillStyle = C.bone;
+  ctx.fillStyle = P.bg;
   ctx.fillRect(0, 0, CARD_W, CARD_H);
   ctx.translate(0, BLOCK_Y);
 
   // Wordmark and day
-  ctx.fillStyle = C.charcoal;
+  ctx.fillStyle = P.text;
   ctx.font = `84px ${F.display}`;
   tracked(ctx, 'MELD', cx, 200, 3, 'center');
   ctx.font = `700 26px ${F.sans}`;
@@ -220,7 +238,7 @@ export async function drawShareCard(canvas, r) {
   let lx = cx - (measureTracked(ctx, dayPart + datePart, sp)) / 2;
   ctx.fillStyle = C.coral;
   lx += tracked(ctx, dayPart, lx, 256, sp) + sp;
-  ctx.fillStyle = C.muted;
+  ctx.fillStyle = P.muted;
   if (datePart) tracked(ctx, datePart, lx, 256, sp);
 
   // Hero: the medal with the move count stamped on it, or a dashed coin
@@ -234,12 +252,12 @@ export async function drawShareCard(canvas, r) {
       ctx.fillStyle = fill;
       ctx.fill();
       ctx.lineWidth = 5;
-      ctx.strokeStyle = C.charcoal;
+      ctx.strokeStyle = P.edge;
       ctx.stroke();
     };
     ribbon([[mx - 55, my - 210], [mx - 15, my - 90], [mx - 45, my - 80], [mx - 90, my - 210]], C.coral);
     ribbon([[mx + 55, my - 210], [mx + 15, my - 90], [mx + 45, my - 80], [mx + 90, my - 210]], C.mossDeep);
-    ctx.fillStyle = C.charcoal;
+    ctx.fillStyle = P.shadow;
     ctx.beginPath();
     ctx.arc(mx + 6, my + 6, mr, 0, Math.PI * 2);
     ctx.fill();
@@ -266,19 +284,19 @@ export async function drawShareCard(canvas, r) {
     ctx.save();
     ctx.setLineDash([14, 12]);
     ctx.lineWidth = 6;
-    ctx.strokeStyle = C.dashed;
+    ctx.strokeStyle = P.dashed;
     ctx.beginPath();
     ctx.arc(mx, my, mr, 0, Math.PI * 2);
     ctx.stroke();
     ctx.restore();
-    ctx.fillStyle = C.charcoal;
+    ctx.fillStyle = P.text;
     ctx.textAlign = 'center';
     ctx.font = `92px ${F.display}`;
     ctx.fillText(`${r.foundCount}/${r.totalWords}`, mx, my + 34);
   }
 
   // Caption
-  ctx.fillStyle = C.ink;
+  ctx.fillStyle = P.ink;
   ctx.font = `700 52px ${F.slab}`;
   ctx.fillText(r.won ? `${r.totalWords} words · ${r.moves} moves` : `${r.foundCount} of ${r.totalWords} words`, cx, 690);
 
@@ -294,7 +312,7 @@ export async function drawShareCard(canvas, r) {
       ctx.save();
       ctx.translate(6, 8);
       piecePath(ctx, x, sy, s, t, first, last);
-      ctx.fillStyle = C.charcoal;
+      ctx.fillStyle = P.shadow;
       ctx.fill();
       ctx.restore();
     }
@@ -306,14 +324,14 @@ export async function drawShareCard(canvas, r) {
       ctx.fillStyle = i % 2 ? C.coralLight : C.coral;
       ctx.fill();
       ctx.lineWidth = 5;
-      ctx.strokeStyle = C.charcoal;
+      ctx.strokeStyle = P.edge;
       ctx.setLineDash([]);
       ctx.stroke();
     } else {
       ctx.save();
       ctx.setLineDash([14, 10]);
       ctx.lineWidth = 5;
-      ctx.strokeStyle = C.dashed;
+      ctx.strokeStyle = P.dashed;
       ctx.stroke();
       ctx.restore();
     }
@@ -326,11 +344,11 @@ export async function drawShareCard(canvas, r) {
     const x = cx - cw / 2 + i * (chip + cg) + chip / 2, y = 1030;
     ctx.beginPath();
     ctx.arc(x, y, chip / 2, 0, Math.PI * 2);
-    // Hints sit on gold so the pale bulb doesn't vanish into the cream.
-    ctx.fillStyle = c === 'x' ? '#fff' : C.gold;
+    // Hints sit on gold so the bulb never melts into the background.
+    ctx.fillStyle = c === 'x' ? P.chip : C.gold;
     ctx.fill();
     ctx.lineWidth = 4;
-    ctx.strokeStyle = C.charcoal;
+    ctx.strokeStyle = P.edge;
     ctx.stroke();
     if (c === 'x') {
       ctx.beginPath();
@@ -338,7 +356,8 @@ export async function drawShareCard(canvas, r) {
       ctx.lineTo(x + 12, y + 12);
       ctx.moveTo(x + 12, y - 12);
       ctx.lineTo(x - 12, y + 12);
-      ctx.lineWidth = 4;
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = P.cross;
       ctx.stroke();
     } else {
       ctx.font = `42px ${F.emoji}`;
@@ -353,11 +372,11 @@ export async function drawShareCard(canvas, r) {
   ctx.save();
   ctx.translate(895, 520);
   ctx.rotate((9 * Math.PI) / 180);
-  ctx.fillStyle = 'rgba(26,26,26,0.15)';
+  ctx.fillStyle = P.stickerShadow;
   ctx.beginPath();
   ctx.arc(0, 12, 119, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = C.charcoal;
+  ctx.fillStyle = P.edge;
   ctx.beginPath();
   ctx.arc(0, 0, 119, 0, Math.PI * 2);
   ctx.fill();
@@ -391,9 +410,9 @@ export async function drawShareCard(canvas, r) {
   const a = 'Your turn? ', b = 'meld.bythesquare.app';
   const fw = ctx.measureText(a + b).width;
   ctx.textAlign = 'left';
-  ctx.fillStyle = C.soft;
+  ctx.fillStyle = P.soft;
   ctx.fillText(a, cx - fw / 2, BLOCK_H - 70);
-  ctx.fillStyle = C.coralDeep;
+  ctx.fillStyle = P.link;
   ctx.fillText(b, cx - fw / 2 + ctx.measureText(a).width, BLOCK_H - 70);
 
   return canvas;
