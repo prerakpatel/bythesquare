@@ -86,7 +86,7 @@ export default function HomeScreenNudge({ paused }) {
       className="fixed left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[400px] z-40 animate-flyin-slow"
       style={{ bottom: 'calc(12px + env(safe-area-inset-bottom))' }}
     >
-      <div className="flex items-center gap-3 max-[340px]:gap-2 bg-tile border-2 border-line rounded-2xl pl-3 pr-1.5 py-2.5 shadow-[3px_4px_0_var(--color-line)]">
+      <div className="flex items-center gap-3 max-[340px]:gap-2 bg-tile border-2 border-edge rounded-2xl pl-3 pr-1.5 py-2.5 shadow-[3px_4px_0_var(--color-line)]">
         <MeldTile />
 
         <div className="min-w-0 flex-1">
@@ -106,7 +106,7 @@ export default function HomeScreenNudge({ paused }) {
 
         {platform !== 'ios' && (
           <button
-            className="shrink-0 font-slab font-bold text-[15px] text-on-coral bg-coral rounded-lg border-2 border-line px-3.5 max-[340px]:px-3 py-1 shadow-[2px_3px_0_var(--color-line)] transition-[transform,box-shadow] duration-100 active:translate-x-[2px] active:translate-y-[3px] active:shadow-none cursor-pointer"
+            className="shrink-0 font-slab font-bold text-[15px] text-on-coral bg-coral rounded-lg border-2 border-edge px-3.5 max-[340px]:px-3 py-1 shadow-[2px_3px_0_var(--color-line)] transition-[transform,box-shadow] duration-100 active:translate-x-[2px] active:translate-y-[3px] active:shadow-none cursor-pointer"
             onClick={add}
           >
             Add

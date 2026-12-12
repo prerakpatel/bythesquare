@@ -19,7 +19,8 @@
 
   /* Roles that flip at night (see the dark block below). */
   --color-card: #ffffff;        /* tiles, console, found-word pills */
-  --color-line: #1a1a1a;        /* letterpress outline + hard shadow */
+  --color-edge: #1a1a1a;        /* letterpress outline */
+  --color-line: #1a1a1a;        /* letterpress hard shadow */
   --color-on-coral: #1a1a1a;    /* lettering on coral buttons */
   --color-coral-edge: #F0C9BE;
   --color-hint-bg: #fdf5f3;
@@ -95,7 +96,8 @@
   }
 
   /* MELD at night: the same warm paper, turned down. Espresso instead of
-     bone, cream ink instead of charcoal, coral stays coral. Follows the
+     bone, cream ink instead of charcoal, coral stays coral. Tiles keep a faint
+     cream edge and sink into a near-black shadow. Follows the
      phone's own light/dark setting. */
   :root {
     color-scheme: light dark;
@@ -116,8 +118,9 @@
       --color-paper-deep: #221D18;
       --color-paper-line: #3A3129;
 
-      --color-card: #2E2720;
-      --color-line: #CFC0A6;
+      --color-card: #3B322A;
+      --color-edge: rgba(239, 231, 218, 0.32);
+      --color-line: #0B0806;
       --color-coral-edge: #6E3829;
       --color-hint-bg: #2C1D17;
       --color-hint-edge: #6E3829;

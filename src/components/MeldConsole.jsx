@@ -1,7 +1,7 @@
 import { PRIMARY_BTN } from './styles';
 import { LightbulbIcon } from './icons';
 
-const TILE_INSLOT = 'w-full h-full rounded-xl bg-card border-2 border-line flex items-center justify-center text-xl font-bold text-charcoal cursor-pointer select-none font-slab shadow-[2px_3px_0_var(--color-line)]';
+const TILE_INSLOT = 'w-full h-full rounded-xl bg-card border-2 border-edge flex items-center justify-center text-xl font-bold text-charcoal cursor-pointer select-none font-slab shadow-[2px_3px_0_var(--color-line)]';
 
 function Slot({ chunk, onPull }) {
   return (

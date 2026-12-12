@@ -1,7 +1,7 @@
 import { KeyIcon } from './icons';
 import { PRIMARY_BTN } from './styles';
 
-const MINI_TILE = 'inline-flex items-center justify-center h-7 px-2 rounded-lg bg-card border-2 border-line shadow-[2px_2px_0_var(--color-line)] font-slab text-[13px] font-bold text-charcoal';
+const MINI_TILE = 'inline-flex items-center justify-center h-7 px-2 rounded-lg bg-card border-2 border-edge shadow-[2px_2px_0_var(--color-line)] font-slab text-[13px] font-bold text-charcoal';
 
 function Rule({ children }) {
   return <li className="text-[13px] leading-snug text-ink-soft">{children}</li>;

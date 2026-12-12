@@ -32,12 +32,12 @@ const C = {
 const INK = {
   light: {
     bg: C.bone, text: C.charcoal, ink: C.ink, soft: C.soft, muted: C.muted,
-    line: C.charcoal, dashed: C.dashed, chip: '#fff', cross: C.charcoal,
+    edge: C.charcoal, shadow: C.charcoal, dashed: C.dashed, chip: '#fff', cross: C.charcoal,
     link: C.coralDeep, stickerShadow: 'rgba(26,26,26,0.15)',
   },
   dark: {
     bg: '#1B1713', text: '#F3ECE0', ink: '#EFE7DA', soft: '#BDB09C', muted: '#948878',
-    line: '#CFC0A6', dashed: '#5E5243', chip: '#2E2720', cross: '#F3ECE0',
+    edge: 'rgba(239,231,218,0.32)', shadow: '#0B0806', dashed: '#5E5243', chip: '#3B322A', cross: '#F3ECE0',
     link: '#FF9A7C', stickerShadow: 'rgba(0,0,0,0.45)',
   },
 };
@@ -245,12 +245,12 @@ export async function drawShareCard(canvas, r, { dark = false } = {}) {
       ctx.fillStyle = fill;
       ctx.fill();
       ctx.lineWidth = 5;
-      ctx.strokeStyle = P.line;
+      ctx.strokeStyle = P.edge;
       ctx.stroke();
     };
     ribbon([[mx - 55, my - 210], [mx - 15, my - 90], [mx - 45, my - 80], [mx - 90, my - 210]], C.coral);
     ribbon([[mx + 55, my - 210], [mx + 15, my - 90], [mx + 45, my - 80], [mx + 90, my - 210]], C.mossDeep);
-    ctx.fillStyle = P.line;
+    ctx.fillStyle = P.shadow;
     ctx.beginPath();
     ctx.arc(mx + 6, my + 6, mr, 0, Math.PI * 2);
     ctx.fill();
@@ -305,7 +305,7 @@ export async function drawShareCard(canvas, r, { dark = false } = {}) {
       ctx.save();
       ctx.translate(6, 8);
       piecePath(ctx, x, sy, s, t, first, last);
-      ctx.fillStyle = P.line;
+      ctx.fillStyle = P.shadow;
       ctx.fill();
       ctx.restore();
     }
@@ -317,7 +317,7 @@ export async function drawShareCard(canvas, r, { dark = false } = {}) {
       ctx.fillStyle = i % 2 ? C.coralLight : C.coral;
       ctx.fill();
       ctx.lineWidth = 5;
-      ctx.strokeStyle = P.line;
+      ctx.strokeStyle = P.edge;
       ctx.setLineDash([]);
       ctx.stroke();
     } else {
@@ -341,7 +341,7 @@ export async function drawShareCard(canvas, r, { dark = false } = {}) {
     ctx.fillStyle = c === 'x' ? P.chip : C.gold;
     ctx.fill();
     ctx.lineWidth = 4;
-    ctx.strokeStyle = P.line;
+    ctx.strokeStyle = P.edge;
     ctx.stroke();
     if (c === 'x') {
       ctx.beginPath();
@@ -369,7 +369,7 @@ export async function drawShareCard(canvas, r, { dark = false } = {}) {
   ctx.beginPath();
   ctx.arc(0, 12, 119, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = P.line;
+  ctx.fillStyle = P.edge;
   ctx.beginPath();
   ctx.arc(0, 0, 119, 0, Math.PI * 2);
   ctx.fill();
