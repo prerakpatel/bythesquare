@@ -60,6 +60,16 @@ Later ideas, not work to start now:
 - **The ring:** every day played hangs a paint chip, seven to a ring. Lost days stay on it. A skipped
   day starts a new ring.
 - Everything is saved in the player's own browser. There are no accounts.
+- **The Home Screen card** floats over the title after a finished daily board, once any reward is chosen. Closing it, or
+  tapping "I've added it", puts it away for good. It never shows in the Home Screen version, on a computer, or inside
+  apps like Instagram. "Start today over" in the creator tools brings it back.
+  - An iPhone's Home Screen version starts with empty storage, but since iOS 17.2 it gets one copy of the site's cookies.
+    So in iPhone browsers a small copy of the streak, the ring and today's board waits in the cookie `shades_carry_v1`,
+    and the Home Screen version unpacks it the first time it opens, only if it has nothing saved. The cookie goes along with
+    requests to the game's own address; nothing there reads or stores it.
+  - After that the two keep separate counts, and the card says so.
+  - On an iPhone older than 17.2 only players on their first board see the card.
+  - Android shares one storage between both, so nothing needs to move.
 
 ## Design decisions Prerak has settled
 
@@ -188,6 +198,7 @@ src/lib/rules.js        what counts as right
 src/lib/boards.js       which board goes with which day
 src/lib/clock.js        the day, and the countdown to midnight
 src/lib/storage.js      what's saved: games, streak, saved life
+src/lib/home.js         the Home Screen card: who sees it, and carrying the streak
 src/lib/ring.js         the ring of chips
 src/lib/shareCard.js    the share picture and text
 src/lib/drawChip.js     draws one paint chip
@@ -196,5 +207,5 @@ src/lib/analytics.js    Umami, off until it has a site id
 src/index.css           all the styles, with the colors at the top
 ```
 
-Saved data uses the keys `shades_games_v2`, `shades_stats_v1` and `shades_howto_seen_v4`. Changing
+Saved data uses the keys `shades_games_v2`, `shades_stats_v1` and `shades_howto_seen_v4`, plus `shades_home_v1` for the Home Screen card. Changing
 their shape would lose people's streaks.

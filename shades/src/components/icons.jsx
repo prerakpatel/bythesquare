@@ -24,3 +24,17 @@ export const HelpIcon = () => (
 export const BlindIcon = () => (
   <svg width="46" height="34" viewBox="0 0 46 34" aria-hidden="true"><rect x="1" y="1" width="44" height="9" rx="3" fill="var(--c2)" /><g fill="none" stroke="var(--plum)" strokeWidth="1.6" strokeDasharray="3.4 2.6"><rect x="1" y="12.5" width="44" height="9" rx="3" /><rect x="1" y="24" width="44" height="9" rx="3" /></g></svg>
 );
+// The Home Screen icon, drawn as in public/apple-touch-icon.png so people know what to look for.
+export const AppIcon = () => (
+  <svg className="appicon" width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
+    <defs><clipPath id="appchip"><path clipRule="evenodd" d="M20 5h24a8 8 0 0 1 8 8v38a8 8 0 0 1-8 8H20a8 8 0 0 1-8-8V13a8 8 0 0 1 8-8zm23.5 5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z" /></clipPath></defs>
+    <rect width="64" height="64" rx="15" fill="#F6EFF3" />
+    <g transform="translate(9.5 9.5) scale(.7) rotate(-6 32 32)"><g clipPath="url(#appchip)">
+      {['#F0DAE5', '#E6C3D4', '#CF97B5', '#9A4F7C', '#5E2849'].map((c, i) => <path key={c} fill={c} d={`M12 ${5 + i * 11}h40v12H12z`} />)}
+    </g></g>
+  </svg>
+);
+// The iPhone's Share button: a box with an arrow leaving it.
+export const ShareIcon = () => (
+  <svg className="shareicon" width="18" height="20" viewBox="0 0 18 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 7.5H3v11h12v-11h-3M9 12.5v-11M5.7 4.5L9 1.3l3.3 3.200" /></svg>
+);
