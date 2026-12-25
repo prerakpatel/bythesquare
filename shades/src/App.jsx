@@ -25,6 +25,8 @@ function freshGame(day, practice = false) {
 }
 const freshRound = (n, day, practice) => ({ kind: 'blind', n, day, practice, seq: blindOrder(n), slots: [null, null, null, null, null], i: 0, swapped: false, over: false, won: false, right: 0 });
 const openingLine = (g) => (g.over ? '' : g.max > TRIES && !g.log.length ? 'You saved a life, so you have 4 tries.' : 'Drag the words into order.');
+// The moment the swap opens. The first line is the headline, the second says how, and that it's optional.
+const ONE_SWAP = 'You get one swap. Make it count.\nDrag a word onto another, or finish as is.';
 const cap = (w) => w[0].toUpperCase() + w.slice(1);
 const pairNote = (b) => (b.either === undefined ? '' : `${cap(b.words[b.either][0])} and ${b.words[b.either + 1][0]} count either way.`);
 const swap = (list, a, b) => { const next = [...list]; [next[a], next[b]] = [next[b], next[a]]; return next; };
@@ -88,7 +90,7 @@ function Game({ resume }) {
     if (r.over) return '';
     if (r.i === 0) return 'Choose a space. Words stay where you put them, with one swap at the end.';
     if (r.i < 5) return `“${blindBoard(r.n).words[r.seq[r.i - 1]][0]}” is fixed. Here is the next word.`;
-    return r.swapped ? 'Swapped. Finish when you are ready.' : 'One swap: drag a word onto another.';
+    return r.swapped ? 'Locked in. Finish to see how you did.' : ONE_SWAP;
   }
 
   // A new day while the page stayed open deals the new board. Otherwise the countdown refreshes.
@@ -223,7 +225,7 @@ function Game({ resume }) {
     if (round.over || stage) return;
     if (round.slots[p] === null) { place(p); return; }
     if (round.i < 5 || round.swapped) { stuck(p); return; }
-    if (sel === null) { setSel(p); say(`Tap a word to swap with “${board.words[round.slots[p]][0]}”.`); return; }
+    if (sel === null) { setSel(p); say('Now tap the word to swap it with.'); return; }
     if (sel === p) { setSel(null); say(roundLine(round)); return; }
     swapPlaces(p, sel);
     blink({ [p]: 'land', [sel]: 'land' });
@@ -232,22 +234,13 @@ function Game({ resume }) {
   function stuck(p) {
     if (round.over || stage) return;
     blink({ [p]: 'no' });
-    say(round.i < 5 ? 'Words stay put for now. You get one swap at the end.' : 'You have used your swap.');
+    say(round.i < 5 ? 'Words stay put for now. You get one swap at the end.' : 'Your swap is used. Finish to see how you did.');
   }
   function swapPlaces(a, b) {
     if (round.over || stage || round.i < 5 || round.swapped) return;
-    const r = { ...round, slots: swap(round.slots, a, b), swapped: [a, b] };
+    const r = { ...round, slots: swap(round.slots, a, b), swapped: true };
     setSel(null);
     keepRound(r);
-    say(roundLine(r));
-  }
-  // Nothing has been checked yet, so taking the swap back gives nothing away.
-  function undoSwap() {
-    if (round.over || stage || !Array.isArray(round.swapped)) return;
-    const [a, b] = round.swapped;
-    const r = { ...round, slots: swap(round.slots, a, b), swapped: false };
-    keepRound(r);
-    blink({ [a]: 'land', [b]: 'land' });
     say(roundLine(r));
   }
   function finishBlind() {
@@ -324,16 +317,13 @@ function Game({ resume }) {
             on={{ blindAgain: () => openRound(game.bonus), today: () => openGame(game), ringLink: () => showRing(ring()), another, back: openToday }}
           />
         ) : round ? (
-          <div className={`foot${round.i > 4 ? ' placed' : ''}`} id="blind">
-            <p className="msg" id="msg2">{msg}</p>
+          <div className="foot" id="blind">
+            {msg === ONE_SWAP
+              ? <p className="msg once" id="msg2" key="once"><b>{msg.split('\n')[0]}</b><span>{msg.split('\n')[1]}</span></p>
+              : <p className="msg" id="msg2">{msg}</p>}
             {round.i < 5
               ? <Hand word={board.words[round.seq[round.i]][0]} round={round} stripRef={strip} dealt={flash.hand} onHover={setHover} onPlace={place} onHint={() => say('Tap a space above, or drag this word there.')} />
-              : (
-                <>
-                  <button className="go" id="finish" onClick={finishBlind}>Finish</button>
-                  <div className="row"><button className="link" id="undo" style={{ visibility: Array.isArray(round.swapped) && !stage ? 'visible' : 'hidden' }} onClick={undoSwap}>Undo swap</button></div>
-                </>
-              )}
+              : <button className={`go${round.swapped ? '' : ' quiet'}`} id="finish" onClick={finishBlind}>Finish</button>}
           </div>
         ) : (
           <div className="foot" id="play">
