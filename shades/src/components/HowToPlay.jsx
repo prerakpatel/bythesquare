@@ -12,6 +12,7 @@ export default function HowToPlay({ first, tools, onClose, onBoard, onSample, on
       <ul className="rules">
         <li>Drag the words from one end of the scale to the other.</li>
         <li>Each check says how many are right. You get <b>3 tries</b>.</li>
+        <li>Stuck? Have a word placed for you. It uses a try.</li>
         <li>Right <b>first time</b>? Pick a bonus.</li>
       </ul>
       <p className="mid">A new board at midnight, the same for everyone.</p>

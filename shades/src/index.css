@@ -95,6 +95,8 @@ h1 span:nth-child(4){font-weight:500}h1 span:nth-child(5){font-weight:650}h1 spa
 .link span{font-weight:400;color:var(--muted);margin-left:4px}
 .link:active{color:var(--plum)}
 .link:disabled{opacity:.45;cursor:default}
+.hint{margin-top:4px;padding:0 18px;border:1.5px solid var(--plum);border-radius:12px;color:var(--plum)}.hint span{margin-left:0;color:var(--soft)}
+.hint:not(:disabled):active{background:var(--c0)}
 .pick{padding:0 3px 4px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;animation:rise .45s .12s both}
 .pick button{background:var(--card);border:2px solid var(--plum);border-radius:16px;min-height:118px;padding:12px 8px 11px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;box-shadow:3px 4px 0 var(--plum);transition:transform .1s,box-shadow .1s}
 .pick button:active{transform:translate(3px,4px);box-shadow:none}
