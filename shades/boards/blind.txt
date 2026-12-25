@@ -1,0 +1,322 @@
+B|Difficulty|Easiest|Hardest|2|effortless=no trouble at all|easy=little trouble|tricky=needs some care|hard=takes real effort|impossible=cannot be done
+B|Water|Smallest|Largest|-|puddle=left by the rain|pond=small and still|lake=large, with land all round|sea=salt water, part of an ocean|ocean=the largest there is
+B|Green spaces|Smallest|Largest|-|window box=a few flowers on the sill|flower bed=a patch by the path|backyard=room for a barbecue|city park=room for the whole town|national park=can take days to hike across
+B|Places|Smallest|Largest|-|hamlet=a few houses|village=larger than a hamlet|town=larger than a village|city=larger than a town|metropolis=a very large city
+B|Affection|Coolest|Warmest|2|tolerate=put up with|like=enjoy|love=care for deeply|adore=hold very dear|worship=love beyond all reason
+B|T-shirts|Smallest|Largest|-|extra small=the first on the rack|small=one down from the middle|medium=right in the middle|large=one up from the middle|extra large=the roomiest on the rack
+B|Cold|Mildest|Coldest|-|mild=pleasant, neither warm nor cold|cool=a little cold, often welcome|chilly=cold enough to notice|cold=low in temperature|freezing=cold enough for ice
+B|On foot|Slowest|Fastest|-|stroll=walk without hurrying|walk=go at an ordinary pace|jog=run slowly and steadily|run=faster than a jog|sprint=run flat out, not for long
+B|Wetness|Driest|Wettest|-|parched=dried out completely|dry=no moisture on it|damp=slightly wet|wet=covered in water|soaked=wet right through
+B|Noise|Quietest|Loudest|-|silent=no sound at all|quiet=little sound|loud=a lot of sound|blaring=harshly loud|deafening=too loud to hear anything else
+B|School trouble|Mildest|Most serious|-|frown=just a look|warning=last chance|detention=an hour after class|suspension=days at home|expulsion=not coming back
+B|Triathlon day|First|Last|-|warm-up=stretching on the shore|swim=the first leg, in the water|bike=the second leg, on wheels|run=the third leg, on tired feet|finish line=arms in the air
+B|US coins|Worth least|Worth most|-|penny=one cent|nickel=five cents|dime=ten cents|quarter=twenty-five cents|dollar coin=a hundred cents
+B|Baking bread|First|Last|-|mix=flour, water, yeast|knead=push and fold the dough|let rise=leave it to puff up|bake=into the hot oven|slice=once it has cooled
+B|Writing a book|First|Last|-|idea=just a thought|outline=the bones of the plot|first draft=the whole thing, roughly|edit=fixing and trimming|publish=on sale in bookstores
+B|Arriving|Earliest|Latest|-|too early=the host is in the shower|on the dot=exactly when asked|a bit late=ten minutes or so|very late=dessert is already served|no-show=never came at all
+B|Layers|Next to skin|Outermost|-|undershirt=against the skin|dress shirt=buttons up over it|sweater=pulled over the shirt|blazer=a jacket over the sweater|overcoat=on last, for outdoors
+B|School day|First|Last|-|breakfast=before you leave home|first bell=time to sit down|lunch hour=the middle of the day|last bell=time to go|homework=back at the kitchen table
+B|Body parts|Smallest|Largest|-|freckle=just a dot|fingernail=about half an inch|ear=a couple of inches tall|foot=under a foot long, usually|leg=nearly half your height
+B|Travel history|Oldest|Newest|-|horse cart=thousands of years old|steam train=from the early 1800s|motor car=from the 1880s|jet airliner=from the 1950s|space shuttle=first flew in 1981
+B|Comfort|Least comfy|Comfiest|-|unbearable=you can't stay another second|uncomfortable=you keep shifting about|all right=nothing to complain about|comfy=you could stay for hours|heavenly=you never want to get up
+B|Animal homes|Smallest|Largest|-|mousehole=a gap in the baseboard|birdhouse=hangs from a tree|doghouse=room for one good dog|stable=room for horses and hay|zoo=room for nearly everyone
+B|Stick shift|Slowest|Fastest|-|neutral=the engine isn't pulling|first gear=for getting the car moving|second gear=for slow streets|third gear=for picking up speed|fifth gear=for the highway
+B|Big news|Least shocked|Most shocked|-|shrug=not surprised at all|raised eyebrow=a touch of surprise|gasp=a sharp breath in|shriek=heard down the hall|faint=out cold on the carpet
+B|Maps|Shows least|Shows most|-|floor plan=one building|street map=one town|state map=many towns|world map=every country|star map=the whole night sky
+B|Time off|Shortest|Longest|-|lunch break=half an hour or so|day off=one whole day|vacation=a week or two|sabbatical=months away from the job|retirement=no going back to work
+B|Lengths|Shortest|Longest|-|paper clip=an inch or two|soup spoon=about seven inches|broom=four or five feet|bus=about forty feet|freight train=often a mile or more
+B|Woodland animals|Smallest|Largest|-|chipmunk=tiny, with stuffed cheeks|squirrel=about half of it is tail|fox=like a small, slim dog|deer=about as heavy as a person|moose=taller than most riding horses
+B|Fruit sizes|Smallest|Largest|-|blueberry=smaller than a marble|strawberry=one or two bites|apple=fits in your hand|pineapple=needs a big knife|watermelon=needs both arms
+B|On a test|Worst|Best|-|flunk=too few right to pass|scrape by=a pass with nothing to spare|do okay=a comfortable pass|do well=most of it right|ace it=nearly everything right
+B|Threads and ropes|Thinnest|Thickest|-|cobweb=you can hardly see it|sewing thread=goes through a needle|yarn=for knitting a sweater|clothesline=holds up the wash|ship's rope=thick as your wrist
+B|Homes|Smallest|Largest|-|tent=a night or two under canvas|cottage=small and cozy|family house=several bedrooms|mansion=very big and very grand|palace=hundreds of rooms
+B|Birds|Smallest|Largest|-|hummingbird=often lighter than a nickel|sparrow=small and brown|pigeon=a plump city bird|turkey=fills the oven|ostrich=taller than a person
+B|Shares|None of it|All of it|-|none=not one bit|a little=a small part|half=one of two equal parts|most=more than half|all=every last bit
+B|Getting clean|Shortest|Longest|-|rinse hands=a few seconds|brush teeth=two minutes|quick shower=five minutes or so|long bath=half an hour or more|spa day=morning until evening
+B|Snowman|First|Last|-|snowfall=you need plenty|roll a ball=start small, keep rolling|stack=big one at the bottom|add a carrot=now it has a nose|melt=when the sun comes back
+B|The universe|Smallest|Largest|-|planet=a world like Earth|star=far bigger than a planet|solar system=a star and all its planets|galaxy=billions of stars|universe=everything there is
+B|Crossings|Shortest|Longest|-|stepping stone=one hop|plank=a few careful steps|footbridge=over a stream or a road|river bridge=cars and trucks go over|Golden Gate=over a mile and a half
+B|Where it grew|Nearest|Farthest|-|windowsill=a pot of basil|backyard=a few steps away|local farm=a short drive|next state=a few hours by truck|overseas=came by ship or plane
+B|Groups|Fewest people|Most people|-|one person=just the one|couple=two together|family=parents, kids and all|village=a few hundred neighbors|nation=millions of people
+B|How much food|Least|Most|-|nibble=one tiny bite|snack=keeps you going|light lunch=a salad or a soup|full dinner=main, sides and dessert|feast=the table is groaning
+B|Learning to drive|First|Last|-|rule book=read it before you start|first lesson=stalling in a parking lot|driving test=show what you've learned|license=you passed|road trip=windows down, music on
+B|Bendiness|Bendiest|Stiffest|-|cooked noodle=droops over your fork|leather belt=rolls up easily|plastic card=flexes a little|wooden ruler=bends just a touch|crowbar=doesn't bend for you
+B|Faces|Saddest|Happiest|-|cry=tears on your cheeks|frown=mouth turned down|straight face=giving nothing away|smile=mouth turned up|jump for joy=the feet join in
+B|Water depth|Shallowest|Deepest|-|ankle-deep=just wets your feet|knee-deep=wading|waist-deep=halfway in|over your head=time to swim|bottomless=no end to it
+B|Build a house|First|Last|-|blueprint=drawn on paper|foundation=poured in the ground|frame=the bones of the walls|roof=keeps the rain out|paint=now pick a color
+B|Sheep to sweater|First|Last|-|sheep=out in the field|fleece=shorn off in spring|yarn=spun from the wool|knitting=click, click, click|sweater=ready to wear
+B|Where friends live|Nearest|Farthest|-|same house=just down the hall|next door=over the fence|next block=a short walk|across town=a drive or a bus ride|overseas=a long flight
+B|Personal space|Farthest apart|Closest|3|out of sight=not even in view|across a room=close enough to wave|arm's length=close enough to shake hands|elbow to elbow=touching at the table|nose to nose=close enough to count eyelashes
+B|Bed sizes|Smallest|Largest|-|crib=for a baby|twin=for one|full=for two who like to cuddle|queen=for two with some room|king=for two and the dog
+B|Music players|Oldest|Newest|-|gramophone=a big horn and a crank|cassette deck=rewind with a pencil|CD player=shiny discs|MP3 player=a pocketful of files|streaming app=any song, any time
+B|Parts of a company|Smallest|Largest|-|worker=one person|pair=two people sharing a job|team=a handful of people|department=several teams|whole company=every department together
+B|Pieces of music|Smallest|Largest|-|note=one single sound|bar=a few beats together|verse=several lines of a song|song=verses, chorus and all|album=a dozen songs or so
+B|Boats|Smallest|Largest|-|toy boat=for the bathtub|rowboat=two oars and a bench|sailboat=a mast and a cabin|car ferry=takes cars across|cruise ship=a floating hotel
+B|Romance|First|Last|-|crush=they do not know yet|first date=dinner and nerves|going steady=now a couple|engagement=a ring and a yes|wedding=the big day
+B|Birthdays|Least caring|Most caring|3|forgetting=not a word all day|late text=sorry, was that yesterday?|card on time=thought of it in advance|homemade cake=baked just for you|surprise party=weeks of secret planning
+B|Race distances|Shortest|Longest|-|mile=about four times around the track|5K=about 3 miles|10K=about 6 miles|half marathon=about 13 miles|marathon=about 26 miles
+B|Gas gauge|Emptiest|Fullest|-|bone dry=time to walk|on fumes=find a station right now|quarter tank=start looking|half tank=fine for today|topped up=full to the brim
+B|Whose side|With you|Against you|-|teammate=on your side|bystander=takes no side|rival=wants to beat you|enemy=wishes you harm|archenemy=the worst enemy of all
+B|Game of fetch|First|Last|-|throw=the ball goes up|chase=the dog goes after it|pick up=ball in mouth|bring back=trotting over, very proud|drop=at your feet, ready to go again
+B|Saying hello|Coolest|Warmest|-|ignore=walk straight past|nod=a small dip of the head|wave=a hand up and a smile|hug=both arms around you|lift and spin=feet off the floor
+B|Screens|Smallest|Largest|-|smartwatch=worn on the wrist|phone=held in one hand|laptop=sits on your knees|television=hangs on the wall|movie screen=fills the theater
+B|Paper storage|Holds least|Holds most|-|paper clip=a few sheets|folder=one project|drawer=dozens of folders|filing cabinet=several full drawers|archive room=rows of cabinets
+B|Vehicle speeds|Slowest|Fastest|-|bicycle=pedal power|car=about 65 mph on the highway|bullet train=around 200 mph|jet plane=over 500 mph|space rocket=thousands of miles an hour
+B|Cookie jar|Least taken|Most taken|-|peek=lid up, hands off|crumb=surely that doesn't count|one cookie=as agreed|handful=as many as you can grab|whole jar=nothing left for anyone
+B|Scenery|Ugliest|Loveliest|-|ugly=you'd rather look away|plain=nothing much to look at|pretty=nice to look at|beautiful=worth stopping the car for|breathtaking=leaves you speechless
+B|Camp beds|Hardest|Softest|2|pile of rocks=ouch|bare ground=flat, at least|foam mat=rolls out under a sleeping bag|air mattress=pump it up before bed|feather bed=not very camping, but bliss
+B|Upkeep|Most often|Least often|-|tooth brushing=morning and night|laundry=about once a week|haircut=every month or two|dentist visit=about twice a year|new passport=every ten years
+B|How regular|Most often|Least often|-|hourly=every sixty minutes|daily=once a day|weekly=every seven days|monthly=twelve times a year|yearly=once a year
+B|Smell strength|Faintest|Strongest|-|odorless=no smell at all|faint=only if you lean in|noticeable=you'd mention it|strong=fills the whole room|overpowering=drives you out of the room
+B|On sale|Pay most|Pay least|-|full price=nothing off|10% off=a dollar off every ten|a third off=pay two thirds|half price=pay half|free=pay nothing
+B|Giving a gift|First|Last|3|buying=choosing the right thing|wrapping=paper and too much tape|handing over=this is for you|unwrapping=paper everywhere|thanking=just what they wanted
+B|At the movies|First|Last|-|ticket=buy it at the door|trailers=films coming soon|opening scene=the story starts|final scene=the story ends|credits=all the names roll by
+B|Waking up|Sleepiest|Most awake|1|fast asleep=nothing will wake you|stirring=rolling over, eyes shut|groggy=mumbling for five more minutes|awake=eyes open, brain on|raring to go=already out the door
+B|Theater evening|First|Last|-|find your seat=excuse me, excuse me|curtain up=the play begins|intermission=stretch your legs|curtain call=the cast takes a bow|head home=humming the best bits
+B|On wheels|Lightest|Heaviest|-|skateboard=carried under an arm|bicycle=lifted with two hands|motorcycle=several hundred pounds|car=usually around two tons|locomotive=a hundred tons or more
+B|Quality|Worst|Best|-|awful=nothing good to say|poor=below what you'd expect|okay=neither good nor bad|good=better than average|superb=hard to beat
+B|Dog bath|First|Last|-|muddy dog=the reason for all this|shampoo=lather up|rinse=suds down the drain|towel=rub, and stand well back|fluffy dog=until the next puddle
+B|Business sizes|Smallest|Largest|-|freelancer=one person and a laptop|corner shop=a few staff, one door|regional chain=shops in nearby towns|national chain=shops all across the country|multinational=offices around the world
+B|School years|Youngest|Oldest|-|preschool=around age three or four|kindergarten=around age five|middle school=around eleven to thirteen|high school=around fourteen to eighteen|college=around eighteen and up
+B|Underground|Shallowest|Deepest|-|lawn=right at the surface|basement=one flight down|subway=a few flights down|gold mine=hundreds of feet or more|Earth's core=thousands of miles down
+B|Celebrations|Smallest|Biggest|0|fist pump=a quick yes to yourself|high five=a quick slap of palms|toast=the whole table joins in|house party=a home full of people|street parade=a city full of people
+B|Watering|Least water|Most water|-|eyedropper=a drop at a time|spray bottle=a few squirts of mist|watering can=enough for a few pots|garden hose=enough for the whole bed|rainstorm=enough for the whole town
+B|Painting a picture|First|Last|-|blank canvas=nothing there yet|pencil outline=a faint guide to follow|big shapes=blocks of color go in|fine details=out comes the tiny brush|signature=the artist's name in the corner
+B|Units of time|Shortest|Longest|-|second=one tick of the clock|minute=sixty seconds|hour=sixty minutes|day=twenty-four hours|week=seven days
+B|Big numbers|Smallest|Largest|-|hundred=ten tens|thousand=ten hundreds|million=a thousand thousands|billion=a thousand millions|trillion=a thousand billions
+B|Salty foods|Least salty|Saltiest|-|melon=no salt to speak of|bread=a little in the dough|pretzel=crystals on top|soy sauce=a splash is plenty|table salt=nothing but salt
+B|Salt|Least|Most|-|grain=one tiny crystal|pinch=between finger and thumb|spoonful=fills a teaspoon|shakerful=what sits on the table|sackful=for an icy driveway
+B|How many parts|Fewest parts|Most parts|-|spoon=just the one|scissors=two blades and a screw|bicycle=hundreds, counting chain links|car=many thousands of parts|jumbo jet=millions of parts
+B|Holidays|First in year|Last in year|-|New Year's Day=the first of January|Memorial Day=the end of May|Labor Day=early September|Halloween=the last day of October|Thanksgiving=late November
+B|Scoring a goal|First|Last|3|pass=finding a teammate|shot=aiming for the corner|goal=it's in the net|celebration=arms out, running|replay=watching it all again
+B|Getting the news|Oldest|Newest|-|town crier=shouted in the square|newspaper=printed and delivered|radio report=heard in the living room|TV broadcast=watched after dinner|phone alert=buzzes in your pocket
+B|Around the room|Lowest|Highest|-|rug=on the floor|coffee table=about knee high|doorknob=about waist high|curtain rod=above the window|ceiling=as high as it goes
+B|Sour fruit|Least sour|Most sour|-|watermelon=sweet and watery|peach=sweet with a little tang|orange=sweet and sharp together|grapefruit=many people add sugar|lemon=one bite and you wince
+B|Drink heat|Coldest|Hottest|-|iced=with cubes clinking in it|cool=cooler than the room|lukewarm=a forgotten cup of tea|hot=just right for sipping|scalding=hot enough to burn
+B|A slow line|Most patient|Least patient|1|waiting calmly=in no hurry|tapping a foot=restless feet give it away|sighing loudly=wants others to notice|complaining=tells the staff about it|walking out=has given up on it
+B|Music formats|Oldest|Newest|-|record=grooves on a disc|cassette=tape you could rewind|CD=shiny and skipped if scratched|MP3=a file you downloaded|streaming=any song, nothing to own
+B|The audience|Worst|Best|0|booing=unhappy shouts from the seats|silence=not one person claps|polite claps=they thought it was fine|loud cheers=they loved it|encore calls=they will not let you leave
+B|Hard to bite|Softest|Hardest|-|pudding=slides off the spoon|banana=mashes with a fork|cucumber=a soft, watery crunch|raw carrot=a loud crunch|hard candy=better to let it melt
+B|Ball sizes|Smallest|Largest|-|marble=rolls between two fingers|golf ball=fits inside a fist|tennis ball=fills your palm|soccer ball=needs two hands to hold|beach ball=needs two arms to hold
+B|Hair length|Shortest|Longest|-|buzz cut=clipped close to the head|bob=about to the chin|past shoulders=down the upper back|waist-length=reaches your belt|floor-length=like Rapunzel's
+B|Grays|Lightest|Darkest|1|white=no gray at all|silver=gray with a bit of shine|gray=like a rainy sky|charcoal=a very dark gray|black=as dark as it gets
+B|Sports season|First|Last|-|tryouts=who makes the team|first practice=the new team trains|season opener=the first real game|playoffs=only the best are left|championship=the last game of all
+B|Seed to pie|First|Last|-|seed=goes into the ground|sapling=a young tree|blossom=pink and white in spring|apple=ripe by fall|apple pie=worth the wait
+B|Moving day|First|Last|-|pack=everything into boxes|load=boxes into the truck|drive=off to the new place|unload=boxes out of the truck|unpack=everything out of the boxes
+B|Buildings|Shortest|Tallest|-|doghouse=about knee to waist high|garage=one story|farmhouse=two stories and a roof|lighthouse=some rise over 100 feet|skyscraper=dozens of stories
+B|Television|Shortest|Longest|-|frame=one still picture|scene=a few minutes in one place|episode=one evening's viewing|season=a run of episodes|whole series=every season there is
+B|How often|Least often|Most often|-|never=not even once|rarely=once in a blue moon|sometimes=now and then|often=many times|always=every single time
+B|Hair neatness|Tidiest|Messiest|0|sleek=smooth and shiny|brushed=combed through, no knots|windswept=a bit all over the place|tangled=the comb gets stuck|bird's nest=beyond the comb's help
+B|Tournament rounds|First|Last|-|group stage=everyone is still in|round of 16=sixteen left, lose and you're out|quarterfinal=eight left|semifinal=four left|final=two left
+B|Heat|Coolest|Hottest|-|cool=bring a sweater|mild=neither hot nor cold|warm=short sleeves|hot=find some shade|scorching=too hot to go out
+B|Trees together|Fewest|Most|3|lone tree=just the one|clump=a handful close together|grove=a small group, a minute's walk|woods=trees all around you|forest=more trees than you could count
+B|Luggage|Smallest|Largest|-|coin purse=change and a key|handbag=phone, keys and snacks|backpack=enough for a day out|suitcase=enough for a week|steamer trunk=enough for a long voyage
+B|Sand|Least|Most|-|grain=just one speck|handful=runs through your fingers|sandbox=enough for a few children|beach=enough for the whole town|desert=as far as you can see
+B|Ways across|Narrowest|Widest|-|tightrope=one foot at a time|footpath=people only|alley=one car, just about|street=cars both ways|freeway=many lanes each way
+B|Knitting projects|Smallest|Biggest|2|coaster=a square for your mug|beanie=covers your head|scarf=long, but narrow|sweater=body and two sleeves|bedspread=covers a whole bed
+B|Compost|First|Last|-|kitchen scraps=peelings and cores|compost heap=left to rot for months|rich soil=dark and crumbly|seedling=a new plant gets going|vegetable=ready for the kitchen again
+B|From the window|Nearest|Farthest|1|windowsill=you can touch it|flower bed=blooms out in the yard|garden gate=the way in and out of the yard|hills=an hour's walk away|horizon=as far as you can see
+B|Making pancakes|First|Last|-|whisk=mix up the batter|ladle=a puddle into the pan|flip=when bubbles appear|stack=pile them high|drizzle=syrup on top
+B|Favors|Quickest|Longest|-|hold a door=a few seconds|mail a letter=a few minutes|airport ride=an hour or two|moving day=a whole day of boxes|house-sitting=a week or more
+B|Saying thanks|Smallest|Biggest|-|thumbs up=no words needed|say thanks=a word or two|write a card=a few kind lines|send flowers=a surprise at the door|throw a party=all in their honor
+B|Anger|Calmest|Angriest|1|calm=not bothered at all|miffed=ruffled by something small|annoyed=it is getting to them|angry=mad, and it shows|furious=steam from the ears
+B|Doing sums|Slowest|Fastest|0|on fingers=up to ten, then start again|pen and paper=a minute or so for a long sum|calculator=as fast as you can type|laptop=billions of steps a second|supercomputer=fills a hall, beats them all
+B|Paper sizes|Smallest|Largest|-|postage stamp=fits on a fingertip or two|business card=fits in a wallet|postcard=room for a short hello|letter paper=what most printers use|movie poster=covers a good bit of wall
+B|Video game|First|Last|-|start screen=press any button|tutorial=how to jump|first level=nice and easy|final boss=the toughest fight|end credits=you beat the game
+B|Kindness|Least kind|Kindest|-|cruel=mean on purpose|unkind=thoughtless and sharp|indifferent=doesn't care either way|kind=glad to help|selfless=puts everyone else first
+B|Steak|Least cooked|Most cooked|-|rare=red and cool in the middle|medium rare=warm red middle|medium=pink middle|medium well=only a trace of pink|well done=brown all through
+B|Baby firsts|Usually first|Usually last|-|smiles=in the first couple of months|sits up=around six months|crawls=around nine months|walks=around the first birthday|runs=well into the second year
+B|Cake sizes|Smallest|Largest|-|cake pop=a bite on a stick|cupcake=one each|loaf cake=a few slices|layer cake=a whole birthday party|wedding cake=tiers and tiers
+B|Progress|Least done|Most done|-|not started=still a blank page|just begun=the first few steps|halfway=as much behind as ahead|almost done=one last push|finished=nothing left to do
+B|Dive depths|Shallowest|Deepest|-|wading=water around your knees|snorkeling=a few feet down among the fish|scuba diving=down with an air tank|submarine=hundreds of feet down|ocean trench=miles down in the dark
+B|How many you have|Fewest|Most|-|nose=just one|eyes=two|toes=ten|teeth=about thirty|hairs=around a hundred thousand
+B|Haircut day|First|Last|-|shampoo=head back over the sink|snip=scissors out|blow-dry=now see how it looks|hairspray=to keep it that way|selfie=to show it off
+B|Taking a side|Most against|Most in favor|-|dead against=never, in any form|doubtful=leaning toward no|undecided=right in the middle|in favor=leaning toward yes|all for it=yes, and when can we start
+B|Leaving home|Shortest|Longest|1|pop out=back in five minutes|go to work=back for dinner|stay over=back in the morning|go on vacation=back in a week or two|move out=not coming back
+B|Feeding guests|Simplest|Grandest|2|tap water=straight from the faucet|bowl of chips=open the bag and pour|cheese board=set out for guests to share|roast dinner=carved at the table|banquet=many courses for a crowd
+B|Thick liquids|Runniest|Thickest|-|water=pours in a flash|heavy cream=a little thicker than milk|maple syrup=pours in a ribbon|honey=slow off the spoon|peanut butter=stays on an upturned spoon
+B|Answering a text|Fastest|Slowest|-|at once=typing before you finish|within an hour=when they next look|same day=by bedtime|next week=sorry, only just saw this|never=still waiting
+B|Hats by height|Flattest|Tallest|0|headband=just a strip of cloth|beret=soft and flat|bowler hat=a round, hard dome|top hat=a tall, straight tube|wizard hat=a long, tall point
+B|Puzzle help|Least help|Most help|1|no help=all your own work|gentle nudge=think of something round|first letter=one box is filled in|most letters=only one blank left|full answer=no work left to do
+B|Boxes|Smallest|Largest|-|ring box=fits in a pocket|shoebox=holds one pair|moving box=holds a shelf of books|fridge box=makes a fine play fort|boxcar=a whole train car
+B|Cooking effort|Least effort|Most effort|-|cereal=pour and add milk|sandwich=a few layers|stir-fry=chop, then a hot pan|lasagna=sauces, layers and a long bake|wedding cake=days of work
+B|Learning to read|First|Last|-|letters=apple starts with A|short words=cat, sat, mat|sentences=the cat sat on the mat|short stories=a few pages at a time|novels=hundreds of pages on your own
+B|Hardness|Softest|Hardest|-|bath sponge=squashes in your hand|cheddar=cuts with a table knife|wood=cuts with a saw|steel=used to make the saw|diamond=scratches almost anything
+B|Food chain|Bottom|Top|-|grass=grows in the sun|grasshopper=eats the grass|frog=eats the grasshopper|snake=eats the frog|hawk=eats the snake
+B|Ice|Smallest|Largest|-|snowflake=lands on your mitten|ice cube=clinks in a glass|icicle=hangs from the roof|iceberg=as big as a ship or more|ice sheet=covers most of Greenland
+B|Parts of a letter|First|Last|-|date=up in the top corner|greeting=dear so-and-so|message=what you want to say|signature=your name at the end|P.S.=the bit you forgot to say
+B|Finds on a walk|Lightest|Heaviest|-|petal=blows away in a breath|acorn=a pocketful is no trouble|pinecone=one for the windowsill|log=takes both arms|boulder=it's staying where it is
+B|A storm passes|First|Last|3|dark clouds=the sky closes in|first drops=time to run inside|downpour=the heaviest part|last drops=it's easing off|rainbow=sun shining through the rain
+B|Long and thin|Thinnest|Thickest|-|human hair=hard to see on its own|sewing thread=fits through a needle|shoelace=easy to tie in a bow|garden hose=about as thick as a thumb|fire hose=about as thick as a wrist
+B|Race places|Best|Worst|-|gold=first place|silver=second place|bronze=third place|fourth place=just misses a medal|last place=still finished
+B|Containers|Holds least|Holds most|-|thimble=covers a fingertip|cup=one drink|jug=several drinks|bucket=enough to mop a floor|barrel=many buckets' worth
+B|Tree to book|First|Last|-|tree=standing in the forest|log=cut and stacked|pulp=mashed up with water|paper=pressed flat and dried|book=printed and bound
+B|Around today|Furthest back|Furthest ahead|-|last week=seven days back|yesterday=one day back|today=right here|tomorrow=one day ahead|next week=seven days ahead
+B|Traffic|Slowest|Fastest|-|gridlock=nothing is moving|crawl=you could walk faster|slow=well under the limit|steady=close to the limit|open road=not another car in sight
+B|Skill levels|Least skilled|Most skilled|-|beginner=just starting out|intermediate=knows the basics|advanced=better than most|expert=others come for advice|world-class=among the best alive
+B|Tall things|Shortest|Tallest|-|mailbox=about chest height|house=a couple of floors|lighthouse=seen from far out at sea|skyscraper=dozens of floors|mountain=thousands of feet
+B|Through the ages|Longest ago|Most recent|-|dinosaurs=millions of years ago|cave painters=tens of thousands of years ago|pyramids=ancient Egypt|knights=the Middle Ages|astronauts=since the 1960s
+B|Snow play|Smallest|Largest|-|snowflake=caught on your tongue|snowball=fits in two hands|snowman=about as tall as you|igloo=room for a few friends|ski slope=a whole hillside
+B|Water by heat|Coldest|Hottest|-|ice=frozen hard|slush=half melted|cool water=straight from the tap|hot water=for a good bath|steam=past boiling
+B|Vegetable sizes|Smallest|Largest|-|pea=rolls around the plate|radish=one crunchy bite|onion=fits in your hand|cauliflower=as big as your head|pumpkin=sits on the porch
+B|Swimming lessons|First|Last|0|blow bubbles=face in, nothing more|float=lying back on the water|doggy paddle=a few splashy yards|swim laps=up and down the pool|win a race=faster than the rest
+B|Record breakers|Smallest|Greatest|-|personal best=better than you ever did|school record=best in the building|state record=best in the state|national best=best in the country|world record=best anywhere
+B|Baby's mood|Happiest|Unhappiest|-|giggling=everything is funny|content=calm and quiet|fussy=starting to grumble|crying=wants something now|wailing=the whole street knows
+B|Musical chairs|First|Last|-|music plays=round and round you go|music stops=freeze for a split second|mad scramble=everyone dives for a seat|one is out=no chair left for them|winner=the last one sitting
+B|Flowers|Fewest|Most|3|petal=only part of a flower|single flower=one stem in a vase|bouquet=a dozen or so|flower garden=whole beds in bloom|meadow=wildflowers all around
+B|Baseball hits|Shortest|Longest|-|bunt=hardly leaves the bat|single=gets you to first base|double=gets you to second|triple=gets you to third|home run=all the way around
+B|Animal heights|Shortest|Tallest|-|hedgehog=not much taller than a mug|hen=up to your knee|goat=between knee and waist high|camel=taller than a person|giraffe=looks into upstairs windows
+B|Party replies|Least likely|Most likely|-|no way=will not be there|doubt it=probably not|maybe=could go either way|probably=more likely than not|definitely=already picking an outfit
+B|Kitchen spots|Coldest|Hottest|-|freezer=for ice cream|fridge=for milk|pantry=room temperature|warming drawer=keeps plates toasty|oven=for baking
+B|Loose amounts|Smallest|Largest|-|pinch=between finger and thumb|spoonful=one scoop|handful=what your palm holds|bowlful=enough for one|bucketful=enough for a crowd
+B|Field to toast|First|Last|-|wheat=growing in the field|flour=the grain, ground up|dough=add water and knead|bread=baked in the oven|toast=sliced and browned
+B|Spelling bee|Smallest round|Biggest round|-|class round=against your friends|school round=up on the school stage|county round=against nearby schools|state round=the best from all over|national final=on television
+B|Sticky things|Least sticky|Stickiest|-|nonstick pan=an egg slides right off|sticky note=peels off with no trouble|clear tape=holds wrapping paper|duct tape=holds almost anything|super glue=holds for good
+B|Library book|First|Last|-|browse=wander along the shelves|borrow=beep goes the scanner|read=curled up at home|return=back by the due date|reshelve=ready for the next person
+B|Grocery loads|Smallest|Largest|2|handful=no bag needed|basket=hangs on your arm|cartful=the weekly groceries|trunkful=fills the back of the car|truckload=stocks the whole store
+B|Cloud cover|Sunniest|Cloudiest|1|clear=not a cloud up there|mostly sunny=more blue than cloud|partly cloudy=some clouds, some sunshine|mostly cloudy=only a few blue gaps|overcast=gray from edge to edge
+B|Dance floor|Shyest|Boldest|1|sitting out=not leaving that chair|toe tapping=foot keeping time to the music|swaying=rocking gently from side to side|dancing=really moving now|spotlight solo=everyone else has stepped back
+B|Gatherings|Fewest people|Most people|-|night alone=just you|date=two of you|dinner party=a table of eight or so|wedding=around a hundred guests|music festival=many thousands
+B|Strong walls|Flimsiest|Strongest|-|house of cards=falls if you sneeze|tent=keeps the rain off|wooden shed=planks and nails|brick house=no wolf can blow it down|bank vault=thick steel and concrete
+B|Phone call|First|Last|-|dialing=choosing the number|ringing=waiting for an answer|hello=they pick up|chatting=the main part|hanging up=the end of the call
+B|How long it lasts|Shortest|Longest|-|sneeze=over in a second|song=about three minutes|movie=about two hours|workday=about eight hours|vacation=a week or so
+B|Note lengths|Longest|Shortest|-|whole note=held for four beats|half note=two beats|quarter note=one beat|eighth note=half a beat|sixteenth note=gone in a quarter of a beat
+B|Farm animals|Smallest|Largest|-|chick=a ball of yellow fluff|duck=fits under one arm|goat=about waist high|donkey=big enough for a child to ride|bull=weighs about a ton
+B|Rides through life|First|Last|-|stroller=someone else pushes|tricycle=your first pedals|two-wheeler=training wheels off|first car=a license at last|family van=now you do the driving around
+B|Breakable things|Most breakable|Toughest|-|soap bubble=pops at a touch|eggshell=cracks with a tap|dinner plate=breaks if you drop it|brick=takes a hammer|anvil=the hammer won't hurt it
+B|Dining company|Fewest people|Most people|-|solo supper=just you|dinner date=two of you|dinner party=one full table|block party=the whole street|food festival=the whole town
+B|Five fingers|Thumb side|Far side|-|thumb=the short, sturdy one|index finger=the one you point with|middle finger=usually the longest|ring finger=where a wedding band goes|pinkie=the little one on the end
+B|Down the face|Top|Bottom|-|forehead=just below the hair|eyebrow=just above the eye|nose=right in the middle|lips=just under the nose|chin=the very bottom
+B|See-through things|Clearest|Least clear|-|clean window=as if nothing were there|sunglasses=clear, but darker|frosted glass=only blurry shapes|lampshade=only a glow gets through|brick wall=nothing gets through
+B|Getting a job|First|Last|-|job ad=you see it|application=you send it in|job interview=they meet you|job offer=they want you|first day=you find your desk
+B|Lending things|Smallest ask|Biggest ask|-|pen=may never come back anyway|umbrella=missed only if it rains|bicycle=worth a fair bit|car=worth thousands|house=your whole home
+B|Your address|Smallest area|Largest area|-|apartment=your own front door|street=your neighbors too|city=all the streets|country=all the cities|continent=many countries
+B|Weight|Lightest|Heaviest|-|feather=floats down when dropped|apple=fits in your hand|bowling ball=takes a good arm to lift|piano=takes several movers|jumbo jet=hundreds of tons
+B|Indoor spaces|Smallest|Largest|-|phone booth=room to stand up|bathroom=room for a tub and sink|living room=room for the whole family|ballroom=room for a hundred dancers|arena=room for thousands
+B|Getting there|Slowest|Fastest|-|crawl=on hands and knees|walk=one foot after the other|bike=a few times walking pace|drive=highway speed|fly=above it all, in a jet
+B|Knock-knock joke|First|Last|-|knock knock=how it always starts|who's there?=the first reply|lettuce=the name at the door|lettuce who?=the second reply|punch line=let us in, it is cold
+B|How soon|Soonest|Least soon|-|now=this very moment|soon=not long to wait|later=after a while|someday=no date in mind|never=not going to happen
+B|Sharing dessert|Stingiest|Most generous|-|hands off=not one crumb|one bite=just a taste|half each=fair and square|most of it=keeps only a bite or two|all yours=slides the whole plate over
+B|What to wear|Most casual|Most formal|0|movie night=comfy clothes on the couch|barbecue=shorts and a T-shirt|office party=neat, with nice shoes|gala dinner=black tie and long gowns|coronation=robes and a crown
+B|A dull talk|Most awake|Most asleep|0|taking notes=pen busy, eyes open|fidgeting=can't sit still|yawning=getting sleepy|nodding off=eyes closing, head dropping|snoring=fast asleep, and it shows
+B|Nature's heat|Coldest|Hottest|-|glacier=a river of ice|tropical sea=pleasant for a swim|hot spring=steaming like a bath|lava=melted rock|Sun=about 10,000°F at its surface
+B|Exercise day|First|Last|-|warm-up=wake up the muscles|workout=the hard part|cool-down=slow it all down|shower=well earned|next-day ache=stairs are now a problem
+B|Cooking skill|Worst|Best|-|hopeless=burns the salad|basic=can boil an egg|capable=dinner is always good|skilled=friends ask for the recipe|masterful=could run a restaurant
+B|Butter|Hardest|Softest|-|frozen=like a brick|chilled=firm, tears the bread|spreadable=glides over the toast|melting=slumping into a puddle|melted=completely liquid
+B|Into the ocean|Shallowest|Deepest|-|dip a toe=just testing it|wade=up to the waist|duck under=head just below the surface|scuba dive=down among the fish|submarine=down in the dark
+B|Down the beach|Inland|Out at sea|-|dunes=grassy hills behind the beach|dry sand=where the towels go|wet sand=where the waves just reached|shallows=up to your knees|deep water=over your head
+B|Layers|Outermost|Innermost|-|coat=keeps off the wind|sweater=cozy underneath|skin=that's you|muscle=under the skin|bone=right in the middle
+B|Along a bicycle|Front|Back|3|headlight=lights the way ahead|handlebars=for steering|saddle=where you sit|rear rack=for bags, over the back wheel|taillight=seen by those behind you
+B|Passengers|Fewest|Most|-|motorcycle=one or two|taxi=three or four|city bus=dozens|jumbo jet=hundreds|cruise ship=thousands
+B|Ice sizes|Smallest|Largest|-|shaved ice=soft as snow|crushed ice=small crunchy bits|ice cube=clinks in the glass|ice block=for carving a swan|iceberg=big as a building
+B|Scoops|Smallest|Largest|-|teaspoon=for sugar in tea|soup spoon=for one good slurp|ladle=for a bowl of soup|snow shovel=for the front path|digger=for a construction site
+B|From sheep to you|First|Last|-|shearing=the sheep gets a haircut|spinning=wool is twisted into yarn|knitting=needles go click, click|trying it on=mind your ears|wearing it out=a hole in each elbow
+B|College life|First|Last|-|application=asking to get in|acceptance=they said yes|orientation=finding your way around|final exams=the last big push|graduation=caps in the air
+B|Marks that last|Gone soonest|Lasts longest|0|sand drawing=gone with the next wave|chalk=gone with the next rain|pencil=stays until it is erased|ink=stays for many years|stone carving=stays for thousands of years
+B|Shapes|Fewest sides|Most sides|-|triangle=three sides|square=four sides|pentagon=five sides|hexagon=six sides, like a honeycomb|octagon=eight sides, like a stop sign
+B|School groups|Fewest people|Most people|-|student=one pupil|class=one roomful|grade=all the classes in one year|school=all the grades|district=all the schools in the area
+B|A faucet|Least water|Most water|-|off=not a drop|dripping=one drop at a time|trickling=a thin little stream|running=a steady flow|gushing=on full blast
+B|Getting married|First|Last|-|invitations=mailed months ahead|vows=said at the ceremony|kiss=right after the vows|first dance=at the party that follows|honeymoon=once the party is over
+B|Football game|First|Last|-|coin toss=who gets the ball|kickoff=a kick gets play started|halftime=the band marches out|fourth quarter=the last regular stretch|overtime=only if it is tied
+B|Steepness|Flattest|Steepest|-|pool table=perfectly level|access ramp=a slope a wheelchair can climb|staircase=steep, but easy to walk up|leaning ladder=nearly upright|flagpole=straight up
+B|In class|First|Last|-|question=the teacher asks|think=hmm, let me see|hand up=pick me, pick me|answer=you say it out loud|gold star=well done
+B|Kitchen weights|Lightest|Heaviest|-|toothpick=hardly there|fork=light in the hand|toaster=lift it with one arm|microwave=lift it with both arms|refrigerator=call a friend
+B|Seating|Seats fewest|Seats most|-|stool=one|loveseat=two|couch=three or so|picnic table=six or eight|bleachers=a whole crowd
+B|Who reads it|Fewest people|Most people|-|diary=only you|love letter=one special person|class report=the teacher and the class|town paper=thousands of neighbors|world news=millions of people
+B|Inventing|First|Last|-|idea=it pops into your head|sketch=you draw it on paper|prototype=you build the first one|factory=they make thousands|store shelf=people can buy it
+B|Playing cards|Lowest|Highest|-|two=the lowest number card|ten=the highest number card|jack=the lowest face card|queen=between jack and king|king=the highest face card
+B|School play|First|Last|-|audition=trying for a part|cast list=who got which part|rehearsals=learning the lines|opening night=the first real show|cast party=after the curtain comes down
+B|A sneeze|First|Last|-|tickle=something in your nose|deep breath=ah, ah, ah|achoo=there it goes|bless you=from someone nearby|thank you=and a tissue, please
+B|Ice cream orders|Smallest|Largest|-|taster spoon=try before you buy|single scoop=the sensible choice|double scoop=the better choice|pint=one tub from the store|gallon tub=for the whole party
+B|Working life|First|Last|-|apply=send in your resume|interview=meet the boss|get hired=when can you start|get promoted=a bigger desk|retire=cake and a clock
+B|Apple's year|First|Last|-|bare branch=winter, no leaves|bud=small and tight in spring|blossom=pink and white flowers|green apple=small, hard and sour|ripe apple=ready to pick
+B|Birthday party|First|Last|-|invitations=sent weeks before|decorations=up before guests arrive|candles=lit, then blown out|cake slices=cut once the candles are out|thank-yous=written in the days after
+B|Online order|First|Last|-|browse=just looking|add to cart=that one, please|pay=click and it's yours|track=where is it now|unbox=it's here at last
+B|Front to backyard|First|Last|-|sidewalk=out on the street|porch=up the front steps|hallway=just inside|back door=through the house|backyard=out in the sun again
+B|Dinner out|First|Last|-|reservation=book the table|menu=decide what you want|order=tell the server|main course=what you came for|check=time to pay
+B|Naming a date|Vaguest|Most exact|-|someday=who knows when|this year=some time in twelve months|this month=within a few weeks|Friday=one day this week|Friday at noon=the day and the hour
+B|Showing thanks|Smallest|Grandest|-|nod=thanks without a word|spoken thanks=two quick words|thank-you card=written and mailed|big bouquet=flowers at the door|parade=the whole town turns out
+B|A present|First|Last|-|choose=what would they like|buy=off to the register|wrap=paper, tape, ribbon|give=here, this is for you|unwrap=paper everywhere
+B|Meals of the day|Earliest|Latest|-|breakfast=soon after waking|brunch=late morning|lunch=around noon|dinner=in the evening|midnight snack=by the light of the fridge
+B|Door|Most closed|Most open|-|bolted=locked from the inside|closed=just turn the handle|ajar=open a crack|half open=room to squeeze through|wide open=as far as it goes
+B|How long it takes|Shortest|Longest|-|blink=part of a second|yawn=several seconds|hiccups=a few minutes|nap=half an hour or so|full night=about eight hours
+B|Reach of a rule|Fewest people|Most people|-|house rule=one family|school rule=hundreds of students|city law=everyone in town|national law=everyone in the country|world treaty=many countries at once
+B|Comics|Smallest|Largest|-|panel=one single box|strip=a few boxes in a row|page=several rows of boxes|issue=a stapled booklet|box set=years of issues in one box
+B|A dog's life|Youngest|Oldest|-|newborn pup=eyes still shut|playful puppy=all paws and teeth|teenage dog=big, but still silly|grown dog=has finally calmed down|old dog=gray muzzle, best spot by the fire
+B|School time|Shortest|Longest|-|class period=about an hour|school day=morning to mid-afternoon|school week=Monday to Friday|semester=several months|school year=two semesters
+B|Trip lengths|Shortest|Longest|-|errand=back before lunch|day trip=home by bedtime|weekend away=two nights or so|vacation=a week or two off|world tour=months on the move
+B|Honey trail|First|Last|0|flower=where the nectar is|bee=collects it|hive=where it becomes honey|jar=ready for the shelf|toast=ready for you
+B|Making a toast|First|Last|-|fill glasses=something to raise|tap a glass=ding, ding, quiet please|speak=a few kind words|clink=glasses together|sip=only after the clink
+B|Roller coaster|First|Last|-|stand in line=longer than the ride|buckle in=the bar comes down|slow climb=click, click, click|big drop=everyone screams|souvenir photo=eyes shut, as usual
+B|Hatching|First|Last|-|fresh egg=just laid|first crack=a tiny beak taps through|damp chick=out, and very tired|fluffy chick=dried off and cheeping|grown hen=laying eggs of her own
+B|Security|Least secure|Most secure|-|open door=anyone can walk in|latch=lifts with one finger|padlock=needs a key or a code|safe=thick steel and a dial|bank vault=a whole room of steel
+B|Growing up|Youngest|Oldest|-|baby=in someone's arms|toddler=on the move, not very steady|schoolchild=has a backpack and homework|teenager=thirteen to nineteen|grown-up=pays the bills
+B|Washing up|First|Last|0|scrape=leftovers into the trash|soak=loosen the stuck bits|scrub=put your back into it|rinse=off with the suds|dry=then back in the cupboard
+B|Slippery floors|Grippiest|Slipperiest|-|sandpaper=your shoe won't slide at all|carpet=plenty of grip|wooden floor=slides a bit in socks|wet tiles=walk with care|ice=better bring skates
+B|Toast|Palest|Darkest|-|white=still just bread|pale gold=barely been in|golden brown=how most people like it|dark brown=a bit too long|black=open a window
+B|Pointiness|Roundest|Pointiest|-|ball=no point anywhere|egg=a little narrower at one end|strawberry=comes to a soft tip|traffic cone=narrow at the top|needle=sharp enough for cloth
+B|A flight|First|Last|-|booking=buy the ticket|packing=fill the suitcase|security=bags through the scanner|takeoff=wheels leave the ground|landing=wheels touch down
+B|Animal noises|Quietest|Loudest|-|flutter=a moth's wings, near silent|purr=a soft rumble up close|meow=heard across the room|bark=heard down the street|roar=a lion's, heard for miles
+B|Learning to swim|First step|Last step|1|toe dip=testing the water|floating=held up by the water|dog paddle=moving, with a lot of splash|full laps=up and down the pool|channel swim=from one country to another
+B|Music gigs|Smallest|Biggest|-|shower solo=an audience of none|open mic=a few tables listening|club gig=a packed little room|theater show=rows and a balcony|stadium tour=a sea of lights
+B|Big inventions|Oldest|Newest|-|wheel=thousands of years ago|printing press=in the 1400s|telephone=in the 1870s|television=in the 1920s|smartphone=in most pockets by the mid-2010s
+B|Musicians|Fewest|Most|-|solo=one player|duet=two players|trio=three players|quartet=four players|orchestra=dozens of players
+B|Bread amounts|Smallest|Largest|-|crumb=one for the birds|crouton=a crunchy cube|slice=half a sandwich|loaf=lasts a few days|bakery batch=trays and trays of loaves
+B|Toys|Smallest|Largest|-|marble=lost under the couch|toy car=fits in a hand|teddy bear=fits under an arm|tricycle=big enough to ride|playhouse=big enough to go inside
+B|From a seed|First|Last|-|seed=still in the soil|sprout=the first green shoot|bud=a flower still closed|bloom=the flower opens|fruit=what the flower becomes
+B|Fame|Least famous|Most famous|3|unknown=nobody has heard of them|local hero=known around town|famous=known across the country|world-famous=known in every country|legendary=still known centuries later
+B|Banana|Least ripe|Most ripe|-|green=not ready yet|yellow=good to eat|speckled=sweet, with a few spots|brown=time for banana bread|black=even the bread is unsure
+B|Jigsaw puzzle|First|Last|-|open the box=tip out the pieces|find corners=there are only four|build the edge=the frame comes together|fill it in=the long middle part|last piece=if the cat hasn't got it
+B|Math class|Learned first|Learned last|-|counting=one, two, three|addition=putting numbers together|fractions=slices of a pie|algebra=letters join the numbers|calculus=left for the final years
+B|Storage|Holds least|Holds most|-|drawer=for socks|cupboard=for plates and pans|closet=for a whole wardrobe|garage=for a car and more|warehouse=for a whole store's stock
+B|Nose to tail|Front|Back|-|nose=cold and wet|ears=on top of the head|neck=where the collar goes|belly=ready for a rub|tail=wags at the back
+B|Vehicle sizes|Smallest|Largest|-|skateboard=carry it under your arm|motorcycle=built for one or two|minivan=fits the whole family|school bus=fits a whole class or two|freight train=can stretch a mile or more
+B|Room for people|Fewest|Most|-|phone booth=one|elevator=about ten|classroom=about thirty|movie theater=a few hundred|stadium=tens of thousands
+B|Birthday cake|First|Last|-|light candles=mind your sleeves|sing=happy birthday to you|make a wish=eyes shut, don't tell|blow them out=one big puff|eat a slice=corner piece, please
+B|Food shops|Smallest|Largest|-|lemonade stand=a table and a pitcher|food truck=a kitchen on wheels|corner store=a few short aisles|supermarket=aisles and aisles|warehouse club=bulk packs to the ceiling
+B|Making marks|Thinnest line|Widest line|-|fine pen=a hair-thin line|crayon=a soft, waxy line|fat marker=as wide as a finger|house brush=as wide as a hand|paint roller=a wide stripe of wall
+B|Kinds of day|Worst|Best|-|disastrous=everything went wrong|rough=more bad than good|so-so=neither good nor bad|lovely=more good than bad|perfect=not one thing wrong
+B|Jokes|Least funny|Funniest|3|unfunny=falls completely flat|amusing=raises a small smile|funny=gets a real laugh|hilarious=has the whole room laughing|side-splitting=you laugh until it hurts
+B|Jobs at home|Quickest|Longest|-|fluff a pillow=a few seconds|make the bed=a couple of minutes|mow the lawn=about an hour|spring clean=a whole weekend|renovate=months of dust
+B|Rocks|Smallest|Largest|-|grain of sand=sticks to your toes|pebble=fits between two fingers|rock=fills your hand|boulder=too big to lift|cliff=a whole wall of rock
+B|Luck|Worst|Best|-|cursed=everything goes wrong|unlucky=more bad days than good|so-so=neither good nor bad|lucky=more good days than bad|charmed=everything goes your way
+B|Chess game|First|Last|-|set the board=pieces in their places|opening moves=the pawns step out|middlegame=most pieces in the fight|endgame=only a few pieces left|checkmate=the king is trapped
+B|Beards|Shortest|Longest|-|clean-shaven=no beard at all|stubble=a few days without a shave|short beard=trimmed close to the chin|bushy beard=big and thick|wizard beard=long enough to tuck in a belt
+B|Vase of roses|Freshest|Most faded|-|tight bud=not open yet|half open=petals starting to unfold|full bloom=open wide, at their best|drooping=heads starting to hang|petals fallen=all over the table
+B|Recipe amounts|Smallest|Largest|-|pinch=between finger and thumb|teaspoon=stirs a cup of tea|tablespoon=three teaspoons|cupful=sixteen tablespoons|potful=dinner for everyone
+B|Hot and cold|Coldest|Hottest|-|ice cube=freezing|bathwater=nice and warm|boiling kettle=hot enough for tea|pizza oven=far hotter than boiling water|molten lava=hot enough to be melted rock
+B|Campfire|First|Last|-|gather wood=nothing burns without it|stack it=in a neat little tent|light it=strike a match|toast s'mores=once it's glowing|douse it=water on before bed
+B|Legs|Fewest|Most|-|penguin=two|horse=four|beetle=six|spider=eight|centipede=dozens
+B|Book piles|Fewest books|Most books|-|one paperback=the one you're reading|bedside stack=the ones you mean to read|bookcase=a few full shelves|bookshop=thousands for sale|city library=floors and floors of them
+B|A glass of water|Emptiest|Fullest|-|empty=not a drop|half full=or half empty, you choose|nearly full=a finger's width to go|brimming=right up to the rim|overflowing=spilling down the sides
+B|In your way|Lowest|Highest|-|chalk line=no height at all|curb=one small step up|picket fence=about waist high|castle wall=built to keep people out|mountain range=thousands of feet high
+B|Head to toe|Top|Bottom|-|hair=on the top of your head|shoulder=just below the neck|waist=around the middle|knee=halfway down the leg|ankle=just above the foot
+B|Laundry|First|Last|-|sort=lights from darks|wash=in with the soap|dry=on the line or in the dryer|fold=into neat piles|put away=back in the drawer
+B|Playing areas|Smallest|Largest|-|chessboard=fits on a small table|pool table=fits in one room|tennis court=room for four players|soccer field=over an acre|golf course=often a hundred acres or more
+B|Instrument sizes|Smallest|Largest|-|harmonica=fits in a pocket|violin=tucks under the chin|guitar=rests on your lap|cello=stands between the knees|grand piano=takes up half the room
+B|News story|First|Last|-|tip-off=someone calls with a lead|interview=asking the questions|rough draft=getting it all down|edit=fixing and trimming|front page=out for all to read
+B|Answers|Closest to no|Closest to yes|-|no=certainly not|probably not=don't count on it|maybe=could be either|probably=you can almost count on it|yes=certainly
+B|Generations|Oldest|Youngest|-|great-grandma=the grandma's own mom|grandma=the mother's mom|mother=right in the middle|daughter=the mother's girl|granddaughter=the daughter's little girl
+B|Making up|First|Last|-|argument=it starts here|sulking=not talking to each other|apology=someone says sorry|forgiveness=the sorry is accepted|laughing again=as if it never happened
+B|Dandelion|First|Last|-|leaves=flat against the grass|bud=green and closed|yellow flower=open to the sun|puffball=a round head of white fluff|bare stem=every seed blown away
+B|Heels|Lowest|Highest|-|barefoot=nothing under you|flats=a thin, level sole|kitten heels=a small, short heel|high heels=up on your toes|stilts=for the circus
+B|Bits of a tree|Smallest|Largest|-|sawdust=fine as powder|splinter=tiny, but you feel it|twig=snaps between your fingers|branch=strong enough for a swing|trunk=holds up the whole tree
+B|Student writing|Shortest|Longest|-|word=a few letters|sentence=ends with a period|paragraph=several sentences|essay=a few pages|thesis=as long as a book
+B|Letter greetings|Most formal|Least formal|0|Dear Sir=formal, with no name|Dear Ms. Lee=formal, with the surname|Dear Anna=first name, still a letter|Hi Anna=relaxed and friendly|hey you=for an old pal
+B|Making dinner|Least work|Most work|0|order in=just answer the door|reheat=leftovers, two minutes|boil pasta=one pot and a jar of sauce|roast chicken=an afternoon in the kitchen|host a feast=five courses for twelve
+B|Head to toe|Highest|Lowest|-|hat=on your head|scarf=around your neck|belt=around your waist|kneepads=halfway down your legs|shoes=on the ground
+B|College years|First|Last|-|freshman=first year|sophomore=second year|junior=third year|senior=fourth year|graduate=all done, cap in the air
+B|Along a car|Front|Back|-|front bumper=first to touch the wall|hood=over the engine, usually|windshield=what the driver looks through|back seat=where the kids sit|trunk=where the bags go
+B|Footwear height|Lowest|Highest|-|flip-flops=a sole and a strap|sneakers=stop below the ankle|ankle boots=just cover the ankle|riding boots=up to the knee|waders=past the waist, for fishing
+B|Long rides|Shortest|Longest|-|elevator ride=usually under a minute|bus ride=part of an hour|ocean flight=most of a day or night|cruise=a week or so|trip to Mars=many months
+B|A first date|First|Last|-|asking out=would you like to|getting ready=third shirt tried on|saying hello=meeting at the door|dinner=and a lot of talking|good night=at the end of the evening
+B|Work reviews|Worst|Best|-|poor=needs a serious talk|fair=could do better|good=pleased with you|excellent=among the best here|flawless=nothing to fix at all
+B|Life of an oak|Youngest|Oldest|-|acorn=fits in your palm|sprout=a shoot with its first leaves|sapling=thin, about your height|grown oak=drops acorns of its own|ancient oak=hundreds of years old
+B|Ways to write|Oldest|Newest|-|clay tablet=used thousands of years ago|quill pen=a feather dipped in ink|typewriter=clack, clack, ding|desktop=a computer that fills the desk|smartphone=typed with your thumbs
+B|Animal speeds|Slowest|Fastest|-|snail=a few inches a minute|tortoise=slow, but gets there|pig=a surprisingly quick trot|greyhound=the fastest dog|cheetah=the fastest on land
+B|Bowling|Worst|Best|-|gutter ball=no pins at all|one pin=just a clip|nine pins=so close|spare=all ten, in two tries|strike=all ten at once
+B|Warm clothes|Coolest|Warmest|-|swimsuit=for the beach|T-shirt=for a summer day|sweater=for a chilly evening|winter coat=for a frosty walk|snowsuit=a thick coat for the legs too
+B|Size|Smallest|Largest|-|microscopic=too small to see|tiny=small enough to lose|medium=neither big nor small|large=bigger than most|gigantic=as big as a giant
+B|Vineyard sizes|Smallest|Largest|-|grape=one bite|bunch=dozens of grapes|vine=many bunches|row=a line of vines|vineyard=rows and rows
+B|Sending a letter|First|Last|-|write=dear friend|seal=lick the envelope|mail=drop it in the box|deliver=through the right door|open=read it with a cup of tea
+B|Wheels|Fewest|Most|-|unicycle=one|bicycle=two|tricycle=three|car=four|big rig=often eighteen
