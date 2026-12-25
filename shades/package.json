@@ -6,12 +6,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "npm run boards:check && vite build",
     "build:page": "vite build --mode page && node scripts/inline_page.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
-    "boards:check": "node scripts/check_boards.mjs",
-    "boards:pack": "node scripts/check_boards.mjs && node scripts/pack_boards.mjs"
+    "boards:check": "node scripts/check_boards.mjs && node scripts/check_game.mjs",
+    "boards:cold": "node scripts/cold_check.mjs",
+    "boards:pack": "node scripts/check_boards.mjs && node scripts/pack_boards.mjs && node scripts/check_game.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

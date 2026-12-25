@@ -262,7 +262,7 @@ function Game({ resume }) {
     links.push(link.more, !real && link.back);
     if (game.won) {
       const perfect = flawless(game);
-      return { top: true, title: perfect ? 'Perfect!' : 'Solved!', text: [perfect ? '' : `In ${game.log.length} tries.`, pairNote(board) || (real ? nextIn() : '')].filter(Boolean).join(' '), links: links.filter(Boolean) };
+      return { top: true, title: perfect ? 'Perfect!' : 'Solved!', text: pairNote(board) || [perfect ? '' : `In ${game.log.length} tries.`, real ? nextIn() : ''].filter(Boolean).join(' '), links: links.filter(Boolean) };
     }
     const before = loadStats().prev;
     const gone = real && before && alive(before) && before.currentStreak;

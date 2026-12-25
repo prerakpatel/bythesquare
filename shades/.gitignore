@@ -6,3 +6,4 @@ dist-page
 .env.*
 !.env.example
 .DS_Store
+cold

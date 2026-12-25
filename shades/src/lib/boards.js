@@ -3,10 +3,7 @@ import { loadBlindSeen, saveBlindSeen } from './storage';
 
 // One board per line: level|theme|from|to|either|word=meaning x5, words in the right order.
 // `either` is the index of the first word of a neighbouring pair that is too close to call.
-const unpack = (packed) => {
-  const bytes = Uint8Array.from(atob(packed.split('').reverse().join('')), (c) => c.charCodeAt(0));
-  return new TextDecoder().decode(bytes).split('\n');
-};
+const unpack = (packed) => packed.replace(/[a-z]/gi, (c) => String.fromCharCode(c.charCodeAt(0) + (c.toLowerCase() < 'n' ? 13 : -13))).split('\n');
 const daily = unpack(DAILY);
 const blind = unpack(BLIND);
 function parse(line) {

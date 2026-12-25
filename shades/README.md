@@ -8,8 +8,8 @@ midnight, the same for everyone.
 
 - **Branch:** `shades` in `prerakpatel/bythesquare`.
 - **Folder:** `shades/`. The whole game is in here. Work only in this folder.
-- **MELD lives at the root of the same repo and is live.** Its site builds from the root, so don't
-  move, edit or delete anything outside `shades/`.
+- **MELD is live and shares this repo.** On this branch it sits at the root, and its site builds from there. Pull
+  request 6 moves it into `meld/`. Either way, don't move, edit or delete anything outside `shades/`.
 - Don't merge to `main` or open a pull request until Prerak asks.
 - Prerak looks after the design and checks things on an iPhone, without running any code. Send something
   to open, not commands to run. Keep replies short and in plain words.
@@ -20,16 +20,17 @@ The game works from start to finish. It was tested in a WebKit browser (the engi
 phone and foldable sizes, in light and dark, and over many days with a moved clock. It has **not** been
 tried on a real phone or in Chrome.
 
+There are 948 daily boards: 908 on the calendar, through June 18, 2029, and the last 40 kept back for
+"Play another", so practice never gives away a coming day. After that the calendar starts over. The blind
+round has 322 boards of its own.
+
 Still to do, roughly in order:
 
-1. **More boards.** There are 14 daily boards, so they repeat from January 7, 2027, and 10 blind ones.
-   Two to three years' worth are drafted and being checked. They will arrive on this branch in
-   `boards/daily.txt` and `boards/blind.txt`.
-2. **A web address.** Shades needs its own Vercel project from this repo with the root directory set to
+1. **A web address.** Shades needs its own Vercel project from this repo with the root directory set to
    `shades`, then an address of its own. Prerak decides when.
-3. **The link card.** Once there is an address, change `/og.png` in `index.html` to the full
+2. **The link card.** Once there is an address, change `/og.png` in `index.html` to the full
    address, in both places (`og:image`, `twitter:image`), and add `og:url`. The card is drawn already.
-4. **A try on real phones**: dragging, the share sheet, adding it to the home screen.
+3. **A try on real phones**: dragging, the share sheet, adding it to the home screen.
 
 Later ideas, not work to start now:
 
@@ -92,8 +93,9 @@ npm run dev
 | `npm run build` | Builds the site into `dist/` |
 | `npm run build:page` | Builds one file, `dist-page/shades.html`, for a private preview page |
 | `npm run lint` | Checks the code |
-| `npm run boards:check` | Checks the board files and lists any problem |
-| `npm run boards:pack` | Checks them, then packs them for the game |
+| `npm run boards:check` | Checks the board files, then every board as the game shows it |
+| `npm run boards:cold` | Makes the sheets for a cold reading of new or changed boards |
+| `npm run boards:pack` | Checks the files, packs them, checks the game |
 
 It is React and Vite like MELD, but with plain CSS instead of Tailwind, because the five shades drive
 nearly every style. Like MELD, the site asks its own server for the date (`api/today.js`), so changing a phone's clock
@@ -104,7 +106,7 @@ bottom of How to play. They always show with `npm run dev`. On the real site, ta
 
 **One thing to know about MELD's build:** Tailwind reads every file in the repo, this folder included, and turns
 words that look like its class names into styles. So before a merge to `main`, build MELD with and without
-this folder and compare the two `dist` folders. On December 25 they were identical.
+this folder and compare the two `dist` folders. If a board's word causes a difference, it only adds an unused style, but check.
 
 ## Boards
 
@@ -122,24 +124,60 @@ That is: level (`M` medium, `H` hard, `B` blind), theme, the two ends, the close
 words in the right order with a short meaning each. The close pair is the place of its first word,
 counting from 0, or `-` for none.
 
-After any change, run `npm run boards:pack`. It writes `src/data/boards.data.js`, scrambled so nobody
-reads tomorrow's answer by accident. Don't edit that file by hand.
+- `boards/checked.txt`: a fingerprint of every board that passed the checks below. Change one letter of
+  a board and it no longer counts as checked, so the game won't build until it is. Don't add to it by hand.
+
+`npm run boards:pack` writes `src/data/boards.data.js`, with the letters shifted so nobody reads
+tomorrow's answer by accident. Don't edit that file by hand.
 
 What makes a board fair:
 
 - The ends say exactly what is being measured, and all five words belong to it.
 - Anyone who knows the words would put them in the same order. If two are too close, mark the
   pair or change a word.
-- Check it cold: give someone only the ends and the shuffled words. If they get a different order,
-  fix it or drop it.
+- The ends alone must say what is measured, because the theme isn't shown during play.
+- Sizes, speeds and dates need gaps that hold for any typical example, and get looked up.
 - Medium has one close call. Hard has two or more, or a word people half know. No trick words.
+
+### Adding or changing boards
+
+Nobody checks the boards by hand, so every new or changed one goes through all of this. When in doubt, drop it.
+
+1. **Two cold readings.** `npm run boards:cold` writes `cold/a.txt` and `cold/b.txt`: only the ends and the
+   shuffled words, the second one running the other way. Give each sheet to a separate reader (a fresh Claude session
+   or a person) who sees nothing else. They write `cold/a.out.txt` and `cold/b.out.txt`, one line per
+   board: its number, the five letters in order, then `~AB` for any two neighbors that could be swapped, then `?`
+   and a reason if the board is unclear.
+2. **Every meaning.** Read each one against its word and its place on the scale: right word, true, no swaps.
+   Look up any fact or number. Do this before step 3, because a changed meaning needs a new check.
+3. **Score it.** `npm run boards:cold -- score` passes a board only when both readers got the listed order (or its one
+   allowed swap), marked no other close pair and had no doubt. It adds the ones that pass to `boards/checked.txt`
+   and says why the rest failed.
+4. **Pack it.** `npm run boards:pack` checks the files, packs them, then checks the game itself.
+
+What the scripts check, on every `npm run build` too:
+
+- `scripts/check_boards.mjs`, the files: five different words, five different meanings, lengths, odd characters,
+  repeated boards, and that each board is letter for letter the one that was checked. Two words swapped between
+  boards fail here.
+- `scripts/check_game.mjs`, the finished game: every date and every blind board, loaded through the game's own
+  code and compared with the approved list. Of all 120 possible orders, only the listed one may win, plus the one
+  allowed swap. The answer shown after a loss must be right, and no word may start in its place.
+
+How the first set was made: 1,752 boards were written and 504 dropped. 202 repeated another board, 180 had ends that
+didn't make the scale clear, 63 had more than one pair too close to call, 26 came out in another order, and
+33 had a wrong meaning, a word that didn't belong or a fact that didn't hold. Each of the rest was then played on
+screen in a browser: won, lost, and with the close pair both ways round.
+
+What this can't prove: some orders are a matter of taste, and the readers were all Claude, so they can share a
+blind spot. When a player disputes a board, look at it with an open mind, and drop or fix it if they have a point.
 
 ## Where things are
 
 ```
 api/today.js            today's date from the server
-boards/                 the board files
-scripts/                check, pack, and the one-file page
+boards/                 the board files, and the list of checked ones
+scripts/                the board checks, packing, and the one-file page
 src/App.jsx             the game: dealing, checking, winning, losing, the blind round
 src/components/         what's on screen
 src/lib/rules.js        what counts as right
