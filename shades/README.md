@@ -24,13 +24,13 @@ There are 948 daily boards: 908 on the calendar, through June 18, 2029, and the 
 "Play another", so practice never gives away a coming day. After that the calendar starts over. The blind
 round has 322 boards of its own.
 
-Still to do, roughly in order:
+It is on Vercel, in its own project, with the production branch and the root directory both set to `shades`. **Every
+push to `shades` goes live.** Its address is `https://shades.bythesquare.app`. The link preview in `index.html` spells
+that address out, so change it there too if the address ever changes.
 
-1. **A web address.** Shades needs its own Vercel project from this repo with the root directory set to
-   `shades`, then an address of its own. Prerak decides when.
-2. **The link card.** Once there is an address, change `/og.png` in `index.html` to the full
-   address, in both places (`og:image`, `twitter:image`), and add `og:url`. The card is drawn already.
-3. **A try on real phones**: dragging, the share sheet, adding it to the home screen.
+Still to do:
+
+1. **A try on real phones**: dragging, the share sheet, adding it to the home screen.
 
 Later ideas, not work to start now:
 
