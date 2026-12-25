@@ -105,6 +105,7 @@ h1 span:nth-child(4){font-weight:500}h1 span:nth-child(5){font-weight:650}h1 spa
 .hint:not(:disabled):active{background:var(--c0)}
 .pick{padding:0 3px 4px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;animation:rise .45s .12s both}
 .pick button{background:var(--card);border:2px solid var(--plum);border-radius:16px;min-height:118px;padding:12px 8px 11px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;box-shadow:3px 4px 0 var(--plum);transition:transform .1s,box-shadow .1s}
+.pick.one{grid-template-columns:minmax(0,1fr)}
 .pick button:active{transform:translate(3px,4px);box-shadow:none}
 .ember{display:inline-block;background:var(--ember) center/contain no-repeat}
 .pick .lives{display:flex;align-items:center;gap:5px;height:34px}.lives i{width:10px;height:10px;border-radius:50%;background:var(--c2)}.lives .ember{width:34px;height:34px;margin-left:-1px}

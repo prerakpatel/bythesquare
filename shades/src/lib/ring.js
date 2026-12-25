@@ -3,7 +3,7 @@
 import { aleo, canvas, CH, chip, CW, HX, HY, inter, tone, wordmark } from './drawChip';
 import { dayDate, dayNo } from './clock';
 import { lastMarks } from './rules';
-import { COATS, MOONS } from './shareCard';
+import { COATS, LINK, MOONS } from './shareCard';
 import { loadGames } from './storage';
 
 export function ring() {
@@ -68,4 +68,4 @@ export function ringPicture(R, faces) {
   v.fillStyle = tone('--wall-a'); v.textAlign = 'right'; inter(v, 700, 38); v.fillText('Your turn?', 1008, 1278);
   return cv;
 }
-export const ringText = (R) => { const n = R.chips.length; return [`Shades: ${n === 7 ? 'a full ring' : `${n} of 7 chips`} 🖌️`, ...R.chips.map(x => `${x.marks.map((m, i) => m ? MOONS[i] : '❌').join('')} ${dayDate(x.day).toLocaleDateString('en-US', {weekday:'short'})}`), 'Your turn?'].join('\n') };
+export const ringText = (R) => { const n = R.chips.length; return [`Shades: ${n === 7 ? 'a full ring' : `${n} of 7 chips`} 🖌️`, ...R.chips.map(x => `${x.marks.map((m, i) => m ? MOONS[i] : '❌').join('')} ${dayDate(x.day).toLocaleDateString('en-US', {weekday:'short'})}`), `Your turn? ${LINK}`].join('\n') };

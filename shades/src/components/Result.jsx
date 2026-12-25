@@ -10,17 +10,17 @@ export default function Result({ r, onBlind, onLife, onShare, on }) {
         <p id="resText" hidden={!r.text}>{r.text}</p>
       </div>
       {r.pick ? (
-        <div className="pick" id="pick">
-          <button id="bonus" onClick={onBlind}><BlindIcon /><b>Blind round</b><span>Win for +1 streak</span></button>
-          <button id="life" onClick={onLife}><span className="lives" aria-hidden="true"><i /><i /><i /><em className="ember" /></span><b>Save a life</b><span>4 tries tomorrow</span></button>
+        <div className={`pick${r.practice ? ' one' : ''}`} id="pick">
+          <button id="bonus" onClick={onBlind}><BlindIcon /><b>Blind round</b><span>New words, one at a time{r.practice ? '' : '. Win for +1 streak'}</span></button>
+          {!r.practice && <button id="life" onClick={onLife}><span className="lives" aria-hidden="true"><i /><i /><i /><em className="ember" /></span><b>Save a life</b><span>Get 4 tries tomorrow instead of 3</span></button>}
         </div>
       ) : (
-        <>
-          <button className="go" id="share" onClick={onShare}>Share result</button>
-          <div className="row" id="overRow">
-            {r.links.map(([id, text]) => <button key={id} id={id} className="link" onClick={on[id]}>{text}</button>)}
-          </div>
-        </>
+        <button className="go" id="share" onClick={onShare}>Share result</button>
+      )}
+      {(r.links.length > 0 || !r.pick) && (
+        <div className="row" id="overRow">
+          {r.links.map(([id, text]) => <button key={id} id={id} className="link" onClick={on[id]}>{text}</button>)}
+        </div>
       )}
     </div>
   );

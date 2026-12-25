@@ -15,10 +15,10 @@ export default function HowToPlay({ first, tools, onClose, onBoard, onSample, on
         <div>scorching<Grip /><Hand /></div>
       </div>
       <ul className="rules">
-        <li>Drag the words from one end of the scale to the other.</li>
-        <li>Each check says how many are right. You get <b>3 tries</b>.</li>
+        <li>Drag the words to fit the labels at the top and bottom, like Coolest to Hottest.</li>
+        <li>Each check counts the words in the right place. You get <b>3 tries</b>.</li>
         <li>Stuck? Have a word placed for you. It uses a try.</li>
-        <li>Right <b>first time</b>? Pick a bonus.</li>
+        <li>Solved it on your <b>first try</b>? Pick a reward.</li>
       </ul>
       <p className="mid">A new board at midnight, the same for everyone.</p>
       <button className="go" id="start" onClick={onClose}>{first ? 'Play' : 'Got it'}</button>

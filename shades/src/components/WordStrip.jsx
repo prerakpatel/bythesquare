@@ -77,7 +77,7 @@ export default function WordStrip({ stripRef, board, game, over, stage, sel, fla
   };
 
   return (
-    <div className={`strip${stage?.glide ? ' slow' : ''}`} id="strip" ref={stripRef} role="group" aria-label="Words to put in order">
+    <div className={`strip${stage?.glide ? ' slow' : ''}`} id="strip" ref={stripRef} role="group" aria-label={`Words to order, ${board.from} to ${board.to}`}>
       {dom.map((k) => {
         const [word, meaning] = board.words[k];
         const p = order.indexOf(k);

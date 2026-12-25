@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { dayDate } from '../lib/clock';
 import { isStill } from '../lib/flecks';
-import { coat, drawRing, ringFaces, ringPicture, ringText } from '../lib/ring';
+import { drawRing, ringFaces, ringPicture, ringText } from '../lib/ring';
 import Sheet from './Sheet';
+
+// The paint names need the picture beside them, so a screen reader gets the plain result.
+const told = (x) => { const n = x.marks.filter(Boolean).length; return n < 5 ? `${n} of 5 right` : x.tries === 1 ? 'solved on the first try' : `solved in ${x.tries} tries`; };
 
 export default function RingSheet({ ring, onClose, onShare }) {
   const ref = useRef(null);
@@ -27,17 +30,17 @@ export default function RingSheet({ ring, onClose, onShare }) {
     return () => cancelAnimationFrame(frame);
   }, [faces]);
 
-  const told = ring.chips.map((x) => `${dayDate(x.day).toLocaleDateString('en-US', { weekday: 'long' })}, ${coat(x).toLowerCase()}`).join('. ');
+  const names = ring.chips.map((x) => `${dayDate(x.day).toLocaleDateString('en-US', { weekday: 'long' })}, ${told(x)}`).join('. ');
   return (
     <Sheet boxId="ringBox" id="ringSheet" labelledBy="ringT" closeId="ringClose" onClose={onClose}>
       <h2 id="ringT">{n === 7 ? 'A full ring' : n ? `${n} of 7 chips` : 'Start a ring'}</h2>
       <p id="ringP">
         {n === 7 ? 'Seven days in a row. Your next board starts a new one.'
-          : n ? 'Every day you play hangs a chip. Skip a day and a new ring starts.'
-          : 'Every day you play hangs a chip. Seven in a row fill the ring.'}
+          : n ? 'You get a chip every day you play, win or lose. Skip a day and a new ring starts.'
+          : 'You get a chip every day you play, win or lose. Play seven days in a row to fill the ring.'}
       </p>
-      <canvas id="ringPic" ref={ref} width="1020" height="858" role="img" aria-label={told || 'An empty ring'} />
-      {n > 0 && <button className="go" id="ringShare" onClick={() => onShare(ringPicture(ring, faces), ringText(ring))}>Share my ring</button>}
+      <canvas id="ringPic" ref={ref} width="1020" height="858" role="img" aria-label={names || 'An empty ring'} />
+      {n > 0 && <button className="go" id="ringShare" onClick={() => onShare(ringPicture(ring, faces), ringText(ring))}>Share your ring</button>}
       {(ring.sample || ring.full > 0) && <p className="tip" id="ringTip">{ring.sample ? 'A sample week, so you can see one filled.' : `Rings filled: ${ring.full}`}</p>}
     </Sheet>
   );

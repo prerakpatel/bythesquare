@@ -55,7 +55,8 @@ Later ideas, not work to start now:
     another word puts it back. A padlock means a word can't move, a handle means it can; once
     the swap is used, all five lock with a small pop and Finish turns solid. Winning adds 1 to the streak. Losing costs nothing.
   - **Save a life:** four tries tomorrow instead of three.
-- **Play another** is practice. It never touches the streak or the ring.
+- **Play another** is practice. It never touches the streak or the ring. A perfect practice board offers a blind
+  round for fun, but not Save a life, because nothing carries over to tomorrow.
 - **The ring:** every day played hangs a paint chip, seven to a ring. Lost days stay on it. A skipped
   day starts a new ring.
 - Everything is saved in the player's own browser. There are no accounts.

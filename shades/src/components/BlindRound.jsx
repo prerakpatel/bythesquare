@@ -92,7 +92,7 @@ export function BlindStrip({ stripRef, board, round, over, stage, sel, flash, ho
         return (
           <button
             key={key} ref={(el) => { chips.current[p] = el; }} className={cls} style={{ '--i': at, '--n': p }} data-p={p} data-c={mine ? held.to : at}
-            aria-label={`${word}, place ${p + 1} of 5${canSwap || over ? '' : ', fixed'}`} aria-pressed={canSwap ? sel === p : undefined}
+            aria-label={`${word}, place ${p + 1} of 5${canSwap || over ? '' : ', locked'}`} aria-pressed={canSwap ? sel === p : undefined}
             onPointerDown={(e) => down(e, p)} onPointerMove={(e) => move(e, p)} onPointerUp={(e) => drop(e, p)} onPointerCancel={(e) => drop(e, p)}
             onClick={() => { if (Date.now() - dragEnd.current >= 350) onTap(p); }}
           >

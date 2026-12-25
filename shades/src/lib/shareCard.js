@@ -8,7 +8,7 @@ import { loadStats } from './storage';
 
 export const MOONS = ['🌕', '🌖', '🌗', '🌘', '🌑'];
 export const COATS = ['One coat', 'Two coats', 'Three coats', 'Four coats']; // tries are coats of paint
-const NTH = ['first', 'second', 'third', 'fourth'];
+export const LINK = 'shades.bythesquare.app';
 
 // Everything the picture and the text need. `blind` is set only for a practice blind round;
 // a daily one is told as part of the day.
@@ -24,7 +24,7 @@ export function outcome(game, board, blind) {
     head: !x.won ? 'A bit patchy' : blind ? 'Painted blind' : COATS[Math.min(n, 4) - 1],
     title: blind ? 'Blind round' : game.practice ? 'Practice' : `#${dayLabel(game.day)}`,
     date: blind || game.practice ? '' : today().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
-    line: !x.won ? `${right} of 5 shades${blind ? ', blind' : ''}` : blind ? 'All 5, one at a time' : `Solved on the ${NTH[Math.min(n, 4) - 1]} try`,
+    line: !x.won ? `${right} of 5 right${blind ? ', blind' : ''}` : blind ? 'All 5, one at a time' : n === 1 ? 'Solved on the first try' : `Solved in ${n} tries`,
     ask: x.won ? 'Your turn?' : 'Can you finish it?',
   };
 }
@@ -32,7 +32,7 @@ export const shareText = (o) => [
   `Shades ${o.title.replace('Blind', 'blind').replace('Practice', 'practice')}: ${o.head.toLowerCase()} 🖌️`,
   o.marks.map((m, i) => (m ? MOONS[i] : '❌')).join(''),
   `${o.from} to ${o.to.toLowerCase()}. ${o.line}.`,
-  o.extra ? `${o.extra[0]} ${o.extra[2]}` : '', o.ask,
+  o.extra ? `${o.extra[0]} ${o.extra[2]}` : '', `${o.ask} ${LINK}`,
 ].filter(Boolean).join('\n');
 
 export async function sharePicture(o) {
