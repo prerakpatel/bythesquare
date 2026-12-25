@@ -4,7 +4,7 @@ import { BlindIcon } from './icons';
 export default function Result({ r, onBlind, onLife, onShare, on }) {
   return (
     <div className="foot" id="over">
-      <div className={`res${r.top ? ' top' : ''}`} key={r.title}>
+      <div className={`res${r.top ? ' top' : ''}${r.life ? ' life' : ''}`} key={r.title}>
         {r.life && <div className="saved" id="saved"><span className="ember" /></div>}
         <h2 id="resTitle">{r.title}</h2>
         <p id="resText" hidden={!r.text}>{r.text}</p>

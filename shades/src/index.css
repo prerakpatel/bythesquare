@@ -75,7 +75,14 @@ h1 span:nth-child(4){font-weight:500}h1 span:nth-child(5){font-weight:650}h1 spa
 .chip.sealed{animation:seal .34s calc(.22s + var(--n)*50ms) both}.chip.sealed svg{animation-delay:calc(.22s + var(--n)*50ms)}
 @keyframes seal{45%{scale:.965}}
 .chip.yes svg{animation:pop .35s cubic-bezier(.2,.9,.3,1.5)}
-.done .strip{--gap:-1px}.done .chip{cursor:default;border-radius:0}
+/* Finished: the words sit in a stack that is never shorter than its text plus --pad above and below, so a small screen
+   or large type can't squash them. If it all doesn't fit, the page scrolls. */
+.done .card{min-height:auto}
+.done .strip{--gap:-1px;--pad:7px;display:grid;grid-auto-rows:auto;touch-action:auto}
+.done .chip{position:relative;grid-row:calc(var(--i) + 1);height:auto;margin-top:var(--gap);padding-block:var(--pad);transform:none;transition:border-radius .4s;touch-action:auto;cursor:default;border-radius:0}
+.done .chip[data-c="0"]{margin-top:0}
+.app.done:not(.lost) .chip{animation:close .26s cubic-bezier(.2,.8,.3,1)}
+@keyframes close{0%{transform:translateY(calc((var(--i) - 2)*7px))}}
 .done .chip[data-c="0"]{border-radius:14px 14px 0 0;box-shadow:none}.done .chip[data-c="4"]{border-radius:0 0 14px 14px}
 .done .w{font-size:clamp(19px,2.9svh,23px)}
 @keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
@@ -139,7 +146,7 @@ h1 span:nth-child(4){font-weight:500}h1 span:nth-child(5){font-weight:650}h1 spa
 .chip.miss>*{position:relative}.chip.miss>span:first-child{background:var(--patch);box-shadow:0 0 0 5px var(--patch);border-radius:4px}
 .chip.miss .ic{flex:none;background:var(--patch);border-radius:99px;display:grid}.pill{font:600 12.5px/1 Inter,sans-serif;background:var(--pill);color:var(--pill-t);padding:7px 11px;border-radius:99px}
 .chip.bad>*{animation:shake .5s}.chip.bad svg,.chip.good svg{opacity:1}
-.app.lost .strip{--gap:5px}.app.lost .chip[data-c]{border-radius:12px}
+.app.lost .strip{--gap:5px;--pad:5px}.app.lost .chip[data-c]{border-radius:12px}
 .app.lost .w{font-size:18px;line-height:1.08}.app.lost .d{line-height:1.15;margin:0}
 .app.ending .go,.app.ending .link{opacity:.35;pointer-events:none}
 .app.ending .msg{color:var(--ink);font:600 18px/1.3 Aleo,Rockwell,serif}
@@ -174,9 +181,9 @@ h1 span:nth-child(4){font-weight:500}h1 span:nth-child(5){font-weight:650}h1 spa
 .sheet>p.lead{font-size:15px;margin:4px 0 0}.rules{margin:0 0 14px;padding-left:20px;display:grid;gap:8px;font-size:15px;line-height:1.35;color:var(--soft)}.rules li::marker{color:var(--plum)}.rules b{color:var(--ink)}
 .sheet>p.mid{font-size:13.5px;color:var(--muted);margin:0 0 14px}.sheet>p.by{font-size:10.5px;line-height:1.6;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin:18px 0 0}.by b{color:var(--soft)}
 @media(max-width:409px){.pill{font-size:11.5px;padding:6px 9px}}
-@media(max-width:374px){.app.lost .chip{padding:0 12px 0 14px;gap:8px}.app.lost .d{font-size:12px}}
-@media(max-height:600px) and (max-aspect-ratio:1/1){.app.done .w{font-size:16.5px;line-height:1.08}.app.done .d{font-size:12px;line-height:1.15;margin:0}}
-@media(max-width:339px){.once b{font-size:17px}.once span{font-size:13px}.app.lost .chip{gap:6px;padding:0 9px 0 11px}.app.lost .d{font-size:11px;letter-spacing:-.01em}.app .pill{font-size:10.5px;padding:5px 7px}}
+@media(max-width:374px){.app.lost .chip{padding-inline:14px 12px;gap:8px}.app.lost .d{font-size:12px}}
+@media(max-height:600px) and (max-aspect-ratio:1/1){.app.done .w{font-size:16.5px;line-height:1.08}.app.done .d{font-size:12px;line-height:1.15;margin:0}.app.done{padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}.app.done .strip{--pad:4px}}
+@media(max-width:339px){.once b{font-size:17px}.once span{font-size:13px}.app.lost .chip{gap:6px;padding-inline:11px 9px}.app.lost .d{font-size:11px;letter-spacing:-.01em}.app .pill{font-size:10.5px;padding:5px 7px}}
 @media(max-height:620px){#sheet{padding:16px 20px 14px}.demo{height:120px;margin:10px 0 12px;line-height:36px;font-size:18px;--dh:36px;--ds:42px}.demo div{height:36px;border-radius:11px}.demo div:nth-child(2){top:42px}.demo div:nth-child(3){top:84px}.rules{gap:5px;margin-bottom:9px;font-size:14px}.sheet>p.mid{margin-bottom:10px}.sheet>p.by{margin-top:12px;font-size:9.5px}}
 #more[hidden]{display:none}#more{margin-top:12px;border-top:1px solid var(--line)}
 #ringSheet{padding:22px 16px 14px}#ringPic{display:block;width:min(100%,58svh);aspect-ratio:340/286;margin:6px auto 8px}#ringSheet>p{margin:6px 12px 0;font-size:15px}#ringSheet>p.tip{font-size:13.5px;margin:12px 0 4px}
@@ -187,7 +194,14 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-l
 .tools{flex-wrap:wrap;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .tools .link{padding:0 4px;font-size:14px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-height:655px){.app{padding-top:8px;gap:7px}.foot{gap:7px;min-height:116px}.go{min-height:46px}.card{min-height:276px;padding-block:7px}.done .card{min-height:226px}.done .end{padding-block:4px 6px}.res h2{font-size:22px}.res.top h2{font-size:26px}.pick button{min-height:92px;padding:8px}.pick svg{height:24px}.pick .lives{height:24px}.lives .ember{width:26px;height:26px}.saved{width:40px;height:40px;margin-bottom:2px}.saved .ember{width:28px;height:28px}.pick b{margin-top:4px}.picking .d{display:none}.picking .card{min-height:206px}.done .w{font-size:17px;line-height:1.05}.done .d{line-height:1.12;margin:0}}
+/* A finished board needs more room than one in play. On most phones the space under the last link, the flame and the type
+   give a little; on the shortest ones the flame also moves beside its title. */
+@media(max-height:799px){.app.done{padding-bottom:max(20px,calc(env(safe-area-inset-bottom,0px) + 14px))}
+  .saved{width:44px;height:44px;margin-bottom:4px}.saved .ember{width:30px;height:30px}}
+@media(max-height:699px){.res.life{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:10px}.res.life p{grid-column:1/3}
+  .saved{width:40px;height:40px;margin:0}.saved .ember{width:28px;height:28px}}
+@media(max-height:759px){.done .foot{gap:7px}.done .end{padding-block:4px 7px}.done .end+.strip+.end{padding-block:7px 4px}.done .w{font-size:18px;line-height:1.1}.done .d{line-height:1.2;margin:0}.done .strip{--pad:6px}}
+@media(max-height:655px){.app{padding-top:8px;gap:7px}.foot{gap:7px;min-height:116px}.go{min-height:46px}.card{min-height:276px;padding-block:7px}.res h2{font-size:22px}.res.top h2{font-size:26px}.pick button{min-height:92px;padding:8px}.pick svg{height:24px}.pick .lives{height:24px}.lives .ember{width:26px;height:26px}.pick b{margin-top:4px}.picking .d{display:none}}
 /* Open and upright (unfolded phone, small tablet): same single column, scaled up. */
 @media(min-width:600px) and (min-height:760px) and (max-aspect-ratio:1/1){
   .app{max-width:560px;gap:20px}h1{font-size:54px}.sub,.status,.end{font-size:17px}.card{max-height:640px;padding:14px 16px}
