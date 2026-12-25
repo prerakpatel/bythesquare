@@ -5,7 +5,7 @@ import { Cross, Grip, Missed, Pin, Tick } from './icons';
 const GAP = 6;                                     // the strip's --gap while a round is being played
 
 // The five places of a blind round. Words stay where they're put, with one swap at the end:
-// drag a word onto another, or tap the two. `onStuck` answers a pull on a word that can't move.
+// drag a word onto another, or tap the two. A drop anywhere else puts the word back, swap unspent. `onStuck` answers a pull on a word that can't move.
 export function BlindStrip({ stripRef, board, round, over, stage, sel, flash, hover, onTap, onSwap, onStuck }) {
   const [held, setHeld] = useState(null);          // { p, to } under the finger, { landed } as it lets go
   const drag = useRef(null);
@@ -14,6 +14,7 @@ export function BlindStrip({ stripRef, board, round, over, stage, sel, flash, ho
 
   const lost = over && !round.won;
   const canSwap = round.i > 4 && !round.swapped && !round.over;
+  const pinned = !canSwap && !over && !stage;      // a padlock means it can't move, a handle means it can
 
   // A finger on the strip never scrolls or bounces the page.
   useEffect(() => {
@@ -42,7 +43,12 @@ export function BlindStrip({ stripRef, board, round, over, stage, sel, flash, ho
     if (d.stuck) return;
     d.step = el.offsetHeight + GAP;
     d.dy = Math.max(-p * d.step - 14, Math.min((4 - p) * d.step + 14, dy));
-    d.to = Math.max(0, Math.min(4, Math.round(p + d.dy / d.step)));
+    // The swap is final, so it takes a clear aim: near the middle of a word, with the finger on the strip.
+    const r = stripRef.current.getBoundingClientRect();
+    const on = e.clientX > r.left - 24 && e.clientX < r.right + 24 && e.clientY > r.top - 24 && e.clientY < r.bottom + 24;
+    const at = p + d.dy / d.step;
+    const near = Math.round(at);
+    d.to = on && near >= 0 && near < 5 && Math.abs(at - near) < 0.35 ? near : p;
     el.style.setProperty('--dy', `${d.dy}px`);
     setHeld((h) => (h?.p === p && h.to === d.to ? h : { p, to: d.to }));
   };
@@ -80,13 +86,13 @@ export function BlindStrip({ stripRef, board, round, over, stage, sel, flash, ho
         const aside = held && !mine && held.to === p; // the word about to trade places steps aside
         const at = stage?.glide ? round.slots.indexOf(k) : aside ? held.p : p;
         const right = stage?.lose ? stage.ok[p] : lost ? round.marks[p] : true;
-        const cls = ['chip', !canSwap && 'fixed', sel === p && 'sel', mine && 'drag', held?.landed !== undefined && 'still', (lost || stage?.glide) && !right && 'miss',
+        const cls = ['chip', !canSwap && 'fixed', pinned && 'pinned', pinned && round.swapped && 'sealed', sel === p && 'sel', mine && 'drag', held?.landed !== undefined && 'still', (lost || stage?.glide) && !right && 'miss',
           stage?.lose && (right ? 'good' : 'bad'), stage?.win && 'win', flash[p]].filter(Boolean).join(' ');
-        const icon = stage ? (right ? <Tick /> : <Cross />) : lost ? (right ? <Tick /> : <Missed />) : over ? null : canSwap ? <Grip /> : <Pin />;
+        const icon = stage ? (right ? <Tick /> : <Cross />) : lost ? (right ? <Tick /> : <Missed />) : over ? null : pinned ? <Pin /> : <Grip />;
         return (
           <button
             key={key} ref={(el) => { chips.current[p] = el; }} className={cls} style={{ '--i': at, '--n': p }} data-p={p} data-c={mine ? held.to : at}
-            aria-label={`${word}, place ${p + 1} of 5${canSwap || over ? '' : ', fixed'}`} aria-pressed={canSwap ? sel === p : undefined}
+            aria-label={`${word}, place ${p + 1} of 5${canSwap || over ? '' : ', locked'}`} aria-pressed={canSwap ? sel === p : undefined}
             onPointerDown={(e) => down(e, p)} onPointerMove={(e) => move(e, p)} onPointerUp={(e) => drop(e, p)} onPointerCancel={(e) => drop(e, p)}
             onClick={() => { if (Date.now() - dragEnd.current >= 350) onTap(p); }}
           >

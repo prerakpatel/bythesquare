@@ -21,10 +21,12 @@ import { alive, bumpStreak, hasLifeToday, hasSeenHowTo, liveStreak, loadGame, lo
 // A game that hasn't been touched. A life saved yesterday gives today one extra try.
 function freshGame(day, practice = false) {
   const max = TRIES + (!practice && hasLifeToday() ? 1 : 0);
-  return { v: 2, day, practice, max, order: jumble(boardFor(day, practice), day), lock: [], tries: max, log: [], tried: [], hinted: false, over: false, won: false, bonus: null };
+  return { v: 2, day, practice, max, order: jumble(boardFor(day, practice), day), lock: [], tries: max, log: [], tried: [], over: false, won: false, bonus: null };
 }
 const freshRound = (n, day, practice) => ({ kind: 'blind', n, day, practice, seq: blindOrder(n), slots: [null, null, null, null, null], i: 0, swapped: false, over: false, won: false, right: 0 });
-const openingLine = (g) => (g.over ? '' : g.max > TRIES && !g.log.length ? 'You saved a life, so you have 4 tries.' : 'Drag the words into order.');
+const openingLine = (g) => (g.over ? '' : g.max > TRIES && !g.log.length ? 'You saved a life, so you have 4 tries.' : 'Drag the words into order, or tap two to swap.');
+// The moment the swap opens. The first line is the headline, the second says how, and that it's optional.
+const ONE_SWAP = 'You get one swap. Make it count.\nDrag a word onto another, or finish as is.';
 const cap = (w) => w[0].toUpperCase() + w.slice(1);
 const pairNote = (b) => (b.either === undefined ? '' : `${cap(b.words[b.either][0])} and ${b.words[b.either + 1][0]} count either way.`);
 const swap = (list, a, b) => { const next = [...list]; [next[a], next[b]] = [next[b], next[a]]; return next; };
@@ -37,7 +39,7 @@ export default function App({ resume = {} }) {
   if (ready === null) {
     return (
       <main className="app wait">
-        <p>Shades needs a connection to deal today&apos;s board.</p>
+        <p>Couldn&apos;t load today&apos;s board. Check your connection, then try again.</p>
         <button className="go" onClick={() => { setReady(undefined); getVerifiedDate().then(setReady); }}>Try again</button>
       </main>
     );
@@ -86,9 +88,9 @@ function Game({ resume }) {
 
   function roundLine(r) {
     if (r.over) return '';
-    if (r.i === 0) return 'Choose a space. Words stay where you put them, with one swap at the end.';
-    if (r.i < 5) return `“${blindBoard(r.n).words[r.seq[r.i - 1]][0]}” is fixed. Here is the next word.`;
-    return r.swapped ? 'Swapped. Finish when you are ready.' : 'One swap: drag a word onto another.';
+    if (r.i === 0) return 'Tap a space for this word. It locks there, but you get one swap at the end.';
+    if (r.i < 5) return `“${blindBoard(r.n).words[r.seq[r.i - 1]][0]}” is locked. Now place this word.`;
+    return r.swapped ? 'Locked in. Finish to see how you did.' : ONE_SWAP;
   }
 
   // A new day while the page stayed open deals the new board. Otherwise the countdown refreshes.
@@ -156,20 +158,22 @@ function Game({ resume }) {
     if (last) g.lock = [0, 1, 2, 3, 4].filter((p) => ok[p]);
     keep(g);
     blink(Object.fromEntries(g.order.map((k, p) => [k, g.lock.includes(p) ? (game.lock.includes(p) ? '' : 'yes') : 'no'])));
-    say(!n ? `None are right yet.${last ? ' Last try.' : ''}`
-      : last ? `${n} of 5 are right, and they're locked. Last try.` : `${n} of 5 ${n === 1 ? 'is' : 'are'} right.`);
+    const left = last ? 'Last try.' : `${g.tries} tries left.`;
+    say(!n ? `None in the right place yet. ${left}`
+      : last ? `${n} of 5 in the right place, now locked. ${left}` : `${n} of 5 in the right place. ${left}`);
   }
+  // As often as they like, a try each time. The last try is always kept for the player's own check.
   function hint() {
-    if (game.over || stage || game.tries < 2 || game.hinted) return;
+    if (game.over || stage || game.tries < 2) return;
     const answer = solve(board, game.order, [0, 1, 2, 3, 4].map((p) => game.lock.includes(p)));
     const free = openPlaces(game.lock);
     const p = free.find((q) => !accepts(board, game.order[q], q)) ?? free[0];
-    const g = { ...game, order: swap(game.order, p, game.order.indexOf(answer[p])), lock: [...game.lock, p], hinted: true, tries: game.tries - 1, log: [...game.log, 'h'] };
+    const g = { ...game, order: swap(game.order, p, game.order.indexOf(answer[p])), lock: [...game.lock, p], tries: game.tries - 1, log: [...game.log, 'h'] };
     setSel(null);
     if (mark(board, g.order).every(Boolean) && openPlaces(g.lock).length < 2) { finish({ ...g, lock: [0, 1, 2, 3, 4] }, true); return; }
     keep(g);
     blink({ [answer[p]]: 'yes' });
-    say(`“${board.words[answer[p]][0]}” is in place. ${g.tries === 1 ? 'Last try.' : ''}`);
+    say(`“${board.words[answer[p]][0]}” is in place.${g.tries === 1 ? ' Last try.' : ''}`);
   }
   function onOrder(order, done, word) {
     setSel(null);
@@ -203,8 +207,8 @@ function Game({ resume }) {
     if (!game.practice) { const g = { ...game, bonus: r }; keep(g); openRound(r, g); } else openRound(r);
   }
   function takeLife() {
-    if (game.bonus || !flawless(game)) return;
-    if (!game.practice) saveLife();
+    if (game.bonus || game.practice || !flawless(game)) return;
+    saveLife();
     keep({ ...game, bonus: { kind: 'life' } });
   }
 
@@ -222,7 +226,7 @@ function Game({ resume }) {
     if (round.over || stage) return;
     if (round.slots[p] === null) { place(p); return; }
     if (round.i < 5 || round.swapped) { stuck(p); return; }
-    if (sel === null) { setSel(p); say(`Tap a word to swap with “${board.words[round.slots[p]][0]}”.`); return; }
+    if (sel === null) { setSel(p); say('Now tap the word to swap it with.'); return; }
     if (sel === p) { setSel(null); say(roundLine(round)); return; }
     swapPlaces(p, sel);
     blink({ [p]: 'land', [sel]: 'land' });
@@ -231,22 +235,13 @@ function Game({ resume }) {
   function stuck(p) {
     if (round.over || stage) return;
     blink({ [p]: 'no' });
-    say(round.i < 5 ? 'Words stay put for now. You get one swap at the end.' : 'You have used your swap.');
+    say(round.i < 5 ? 'Words stay put for now. You get one swap at the end.' : 'Your swap is used. Finish to see how you did.');
   }
   function swapPlaces(a, b) {
     if (round.over || stage || round.i < 5 || round.swapped) return;
-    const r = { ...round, slots: swap(round.slots, a, b), swapped: [a, b] };
+    const r = { ...round, slots: swap(round.slots, a, b), swapped: true };
     setSel(null);
     keepRound(r);
-    say(roundLine(r));
-  }
-  // Nothing has been checked yet, so taking the swap back gives nothing away.
-  function undoSwap() {
-    if (round.over || stage || !Array.isArray(round.swapped)) return;
-    const [a, b] = round.swapped;
-    const r = { ...round, slots: swap(round.slots, a, b), swapped: false };
-    keepRound(r);
-    blink({ [a]: 'land', [b]: 'land' });
     say(roundLine(r));
   }
   function finishBlind() {
@@ -269,14 +264,14 @@ function Game({ resume }) {
     if (round) {
       return {
         top: round.won, title: round.won ? 'You did it blind!' : 'Not this time',
-        text: round.won ? (real ? '+1 to your streak.' : pairNote(board)) : `You had ${round.right} of 5.${real ? ' Your streak is safe.' : ''}`,
+        text: round.won ? (real ? '+1 to your streak.' : pairNote(board)) : `You got ${round.right} of 5 right.${real ? ' Your streak is safe.' : ''}`,
         links: real ? [link.today] : [link.more, link.back],
       };
     }
     const links = [game.bonus?.over && link.again, real && link.ring];
-    if (flawless(game) && !game.bonus) return { top: true, pick: true, title: 'Perfect!', text: 'Pick your reward', links: [] };
+    if (flawless(game) && !game.bonus) return { top: true, pick: true, title: 'Perfect!', ...(real ? { text: 'Pick your reward', links: [] } : { practice: true, text: "Practice, so rewards don't count", links: [link.more, link.back] }) };
     if (game.bonus?.kind === 'life') {
-      return { life: true, title: 'Life saved', text: real ? 'You start tomorrow with 4 tries.' : 'Just practice, so nothing is stored.', links: [...links, !real && link.more, !real && link.back].filter(Boolean) };
+      return { life: true, title: 'Life saved', text: 'You start tomorrow with 4 tries.', links: links.filter(Boolean) };
     }
     links.push(link.more, !real && link.back);
     if (game.won) {
@@ -284,8 +279,8 @@ function Game({ resume }) {
       return { top: true, title: perfect ? 'Perfect!' : 'Solved!', text: pairNote(board) || [perfect ? '' : `In ${game.log.length} tries.`, real ? nextIn() : ''].filter(Boolean).join(' '), links: links.filter(Boolean) };
     }
     const before = loadStats().prev;
-    const gone = real && before && alive(before) && before.currentStreak;
-    return { title: 'Out of tries', text: `You had ${count(lastMarks(game))} of 5.${gone ? ` Your streak of ${gone} ends here.` : real ? ` ${nextIn()}` : ''}`, links: links.filter(Boolean) };
+    const gone = real && before && alive(before) && before.currentStreak > 1 && before.currentStreak; // one day isn't a streak yet
+    return { title: 'Out of tries', text: `You got ${count(lastMarks(game))} of 5 right.${gone ? ` Your streak of ${gone} ends here.` : real ? ` ${nextIn()}` : ''}`, links: links.filter(Boolean) };
   }
   const r = over ? result() : null;
 
@@ -310,7 +305,7 @@ function Game({ resume }) {
           onHelp={() => setOpen({ sheet: 'help' })} onSecret={() => setCreator((c) => !c)}
         />
         <StatusBar label={label} tries={round ? undefined : game.tries} max={round ? undefined : game.max} streak={streak.n} grew={streak.grew} onRing={() => showRing(ring())} />
-        <section className="card" id="card" aria-label={round ? 'Blind round' : "Today's words"}>
+        <section className="card" id="card" aria-label={round ? 'Blind round' : practice ? 'Practice words' : "Today's words"}>
           <p className="end" id="from">{board.from}</p>
           {round
             ? <BlindStrip key={`b${deal}`} stripRef={strip} board={board} round={round} over={over} stage={stage} sel={sel} flash={flash} hover={hover} onTap={tapPlace} onSwap={swapPlaces} onStuck={stuck} />
@@ -323,22 +318,19 @@ function Game({ resume }) {
             on={{ blindAgain: () => openRound(game.bonus), today: () => openGame(game), ringLink: () => showRing(ring()), another, back: openToday }}
           />
         ) : round ? (
-          <div className={`foot${round.i > 4 ? ' placed' : ''}`} id="blind">
-            <p className="msg" id="msg2">{msg}</p>
+          <div className="foot" id="blind">
+            {msg === ONE_SWAP
+              ? <p className="msg once" id="msg2" key="once"><b>{msg.split('\n')[0]}</b><span>{msg.split('\n')[1]}</span></p>
+              : <p className="msg" id="msg2">{msg}</p>}
             {round.i < 5
               ? <Hand word={board.words[round.seq[round.i]][0]} round={round} stripRef={strip} dealt={flash.hand} onHover={setHover} onPlace={place} onHint={() => say('Tap a space above, or drag this word there.')} />
-              : (
-                <>
-                  <button className="go" id="finish" onClick={finishBlind}>Finish</button>
-                  <div className="row"><button className="link" id="undo" style={{ visibility: Array.isArray(round.swapped) && !stage ? 'visible' : 'hidden' }} onClick={undoSwap}>Undo swap</button></div>
-                </>
-              )}
+              : <button className={`go${round.swapped ? '' : ' quiet'}`} id="finish" onClick={finishBlind}>Finish</button>}
           </div>
         ) : (
           <div className="foot" id="play">
             <p className="msg" id="msg">{msg}</p>
             <button className="go" id="check" onClick={check}>Check order</button>
-            <div className="row"><button className="link" id="hint" disabled={game.tries < 2 || game.hinted} onClick={hint}>Place one for me <span>uses a try</span></button></div>
+            <div className="row"><button className="link hint" id="hint" disabled={game.tries < 2} onClick={hint}>Place one word for me <span>· uses 1 try</span></button></div>
           </div>
         )}
         <p className="sr" id="live" aria-live="polite">{over ? `${r.title}. ${r.text}` : live}</p>
@@ -352,8 +344,8 @@ function Game({ resume }) {
           onReset={() => { close(); resetDay(dayNo()); openDay(dayNo()); }}
         />
       )}
-      {open?.sheet === 'ring' && <RingSheet ring={open.ring} onClose={close} onShare={(canvas, text) => setOpen({ sheet: 'share', canvas, text })} />}
-      {open?.sheet === 'share' && <ShareSheet canvas={open.canvas} text={open.text} onClose={close} onSay={setLive} />}
+      {open?.sheet === 'ring' && <RingSheet ring={open.ring} onClose={close} onShare={(canvas, text) => setOpen({ sheet: 'share', canvas, text, label: 'Share your ring' })} />}
+      {open?.sheet === 'share' && <ShareSheet canvas={open.canvas} text={open.text} label={open.label} onClose={close} onSay={setLive} />}
       <div className="fx" id="fx" aria-hidden="true" />
     </>
   );

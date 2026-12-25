@@ -2,6 +2,13 @@ const Icon = ({ w = 2, children }) => (
   <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
 );
 export const Grip = () => <Icon><path d="M4 7h12M4 13h12" /></Icon>;
+// The hand in How to play. Its fingertip is at 11,5, where the ring spreads as it presses.
+export const Hand = () => (
+  <svg className="hand-cue" width="38" height="38" viewBox="0 0 30 30" aria-hidden="true">
+    <circle cx="11" cy="5" r="4.5" />
+    <path d="M9 16V5a2 2 0 0 1 4 0v6.6a1.9 1.9 0 0 1 3.7.4 1.9 1.9 0 0 1 3.6.8 1.8 1.8 0 0 1 3.4.9V19a8 8 0 0 1-8 8h-1.3a8 8 0 0 1-5.8-2.5l-4.7-5.2a1.9 1.9 0 0 1 2.7-2.7zM16.7 12v3M20.3 12.8v2.6" />
+  </svg>
+);
 export const Pin = () => <Icon><rect x="4.5" y="9" width="11" height="8" rx="2" /><path d="M7 9V6.5a3 3 0 0 1 6 0V9" /></Icon>;
 export const Cross = () => <Icon w={2.4}><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" /></Icon>;
 export const Tick = () => <Icon w={2.6}><path d="M4 10.5l4 4 8-9" /></Icon>;

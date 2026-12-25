@@ -47,12 +47,16 @@ Later ideas, not work to start now:
 - Five words, one right order. Some boards have one close pair that counts either way round.
 - **Three tries.** Each check says how many are right, not which. On the last try the right ones
   lock in place. Checking the same order twice doesn't use a try.
-- **Place one for me** puts one word where it belongs, once a board. It uses a try.
+- **Place one word for me** puts one word where it belongs and locks it. It uses a try each time, and the last
+  try is always kept for the player's own check.
 - **Right first time, with no help,** opens one choice:
   - **Blind round:** a different, easier board, one word at a time. Words stay where they're put, with
-    one swap at the end: drag a word onto another, or tap the two. The swap can be undone until Finish. Winning adds 1 to the streak. Losing costs nothing.
+    one swap at the end: drag a word onto another, or tap the two. The swap is final, so a drop that isn't clearly on
+    another word puts it back. A padlock means a word can't move, a handle means it can; once
+    the swap is used, all five lock with a small pop and Finish turns solid. Winning adds 1 to the streak. Losing costs nothing.
   - **Save a life:** four tries tomorrow instead of three.
-- **Play another** is practice. It never touches the streak or the ring.
+- **Play another** is practice. It never touches the streak or the ring. A perfect practice board offers a blind
+  round for fun, but not Save a life, because nothing carries over to tomorrow.
 - **The ring:** every day played hangs a paint chip, seven to a ring. Lost days stay on it. A skipped
   day starts a new ring.
 - Everything is saved in the player's own browser. There are no accounts.

@@ -4,7 +4,7 @@ M|Crowds|Emptiest|Fullest|-|deserted=nobody there|quiet=only a few people|busy=p
 H|Rain|Lightest|Heaviest|3|mist=fine drops that hang in the air|drizzle=very light rain|shower=a short spell of rain|downpour=a sudden heavy rain|deluge=rain that pours and pours
 M|Closeness|Most distant|Closest|-|stranger=someone you have never met|acquaintance=someone you know slightly|friend=someone you like and trust|confidant=a friend who knows your secrets|soulmate=the person who fits you best
 H|Horse|Slowest|Fastest|-|halt=standing still|walk=the slowest pace|trot=a steady, bouncing pace|canter=a smooth, easy run|gallop=flat out
-M|Price|Cheapest|Dearest|-|free=costs nothing|cheap=costs little|reasonable=a fair price|pricey=costs more than you would like|exorbitant=far beyond a fair price
+M|Price|Cheapest|Most expensive|-|free=costs nothing|cheap=costs little|reasonable=a fair price|pricey=costs more than you would like|exorbitant=far beyond a fair price
 H|Persuasion|Gentlest|Most forceful|3|hint=say it without saying it|suggest=put it forward as an idea|urge=push someone to do it|insist=refuse to take no|demand=order it
 M|Hunger|Fullest|Hungriest|-|stuffed=too full to eat any more|full=had enough to eat|peckish=slightly hungry|hungry=ready for a meal|ravenous=extremely hungry
 H|Breakage|Least broken|Most broken|1|scratch=mark the surface|chip=knock a small piece off|crack=split without falling apart|shatter=break into many pieces|pulverize=crush to powder
