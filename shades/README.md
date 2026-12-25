@@ -47,7 +47,8 @@ Later ideas, not work to start now:
 - Five words, one right order. Some boards have one close pair that counts either way round.
 - **Three tries.** Each check says how many are right, not which. On the last try the right ones
   lock in place. Checking the same order twice doesn't use a try.
-- **Place one for me** puts one word where it belongs, once a board. It uses a try.
+- **Place one word for me** puts one word where it belongs and locks it. It uses a try each time, and the last
+  try is always kept for the player's own check.
 - **Right first time, with no help,** opens one choice:
   - **Blind round:** a different, easier board, one word at a time. Words stay where they're put, with
     one swap at the end: drag a word onto another, or tap the two. The swap can be undone until Finish. Winning adds 1 to the streak. Losing costs nothing.

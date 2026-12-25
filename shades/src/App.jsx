@@ -21,7 +21,7 @@ import { alive, bumpStreak, hasLifeToday, hasSeenHowTo, liveStreak, loadGame, lo
 // A game that hasn't been touched. A life saved yesterday gives today one extra try.
 function freshGame(day, practice = false) {
   const max = TRIES + (!practice && hasLifeToday() ? 1 : 0);
-  return { v: 2, day, practice, max, order: jumble(boardFor(day, practice), day), lock: [], tries: max, log: [], tried: [], hinted: false, over: false, won: false, bonus: null };
+  return { v: 2, day, practice, max, order: jumble(boardFor(day, practice), day), lock: [], tries: max, log: [], tried: [], over: false, won: false, bonus: null };
 }
 const freshRound = (n, day, practice) => ({ kind: 'blind', n, day, practice, seq: blindOrder(n), slots: [null, null, null, null, null], i: 0, swapped: false, over: false, won: false, right: 0 });
 const openingLine = (g) => (g.over ? '' : g.max > TRIES && !g.log.length ? 'You saved a life, so you have 4 tries.' : 'Drag the words into order.');
@@ -159,17 +159,18 @@ function Game({ resume }) {
     say(!n ? `None are right yet.${last ? ' Last try.' : ''}`
       : last ? `${n} of 5 are right, and they're locked. Last try.` : `${n} of 5 ${n === 1 ? 'is' : 'are'} right.`);
   }
+  // As often as they like, a try each time. The last try is always kept for the player's own check.
   function hint() {
-    if (game.over || stage || game.tries < 2 || game.hinted) return;
+    if (game.over || stage || game.tries < 2) return;
     const answer = solve(board, game.order, [0, 1, 2, 3, 4].map((p) => game.lock.includes(p)));
     const free = openPlaces(game.lock);
     const p = free.find((q) => !accepts(board, game.order[q], q)) ?? free[0];
-    const g = { ...game, order: swap(game.order, p, game.order.indexOf(answer[p])), lock: [...game.lock, p], hinted: true, tries: game.tries - 1, log: [...game.log, 'h'] };
+    const g = { ...game, order: swap(game.order, p, game.order.indexOf(answer[p])), lock: [...game.lock, p], tries: game.tries - 1, log: [...game.log, 'h'] };
     setSel(null);
     if (mark(board, g.order).every(Boolean) && openPlaces(g.lock).length < 2) { finish({ ...g, lock: [0, 1, 2, 3, 4] }, true); return; }
     keep(g);
     blink({ [answer[p]]: 'yes' });
-    say(`“${board.words[answer[p]][0]}” is in place. ${g.tries === 1 ? 'Last try.' : ''}`);
+    say(`“${board.words[answer[p]][0]}” is in place.${g.tries === 1 ? ' Last try.' : ''}`);
   }
   function onOrder(order, done, word) {
     setSel(null);
@@ -338,7 +339,7 @@ function Game({ resume }) {
           <div className="foot" id="play">
             <p className="msg" id="msg">{msg}</p>
             <button className="go" id="check" onClick={check}>Check order</button>
-            <div className="row"><button className="link" id="hint" disabled={game.tries < 2 || game.hinted} onClick={hint}>Place one for me <span>uses a try</span></button></div>
+            <div className="row"><button className="link hint" id="hint" disabled={game.tries < 2} onClick={hint}>Place one word for me <span>· uses 1 try</span></button></div>
           </div>
         )}
         <p className="sr" id="live" aria-live="polite">{over ? `${r.title}. ${r.text}` : live}</p>
