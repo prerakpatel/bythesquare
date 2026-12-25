@@ -68,7 +68,7 @@ h1 span:nth-child(4){font-weight:500}h1 span:nth-child(5){font-weight:650}h1 spa
 .chip[data-c="3"] .w{font-weight:620}.chip[data-c="4"] .w{font-weight:700}
 .chip.drag{z-index:5;--s:1.03;cursor:grabbing;box-shadow:0 14px 28px var(--lift);transition:background-color .22s,color .22s,box-shadow .2s}
 .chip.sel{z-index:4;--s:1.02;box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--plum)}
-.chip.fixed{cursor:default}.chip.lock{cursor:default}.chip.lock svg{opacity:1}
+.chip.still{transition:none}.chip.fixed{cursor:default}.chip.lock{cursor:default}.chip.lock svg{opacity:1}
 .chip.no>*{animation:shake .4s}
 .chip.yes svg{animation:pop .35s cubic-bezier(.2,.9,.3,1.5)}
 .done .strip{--gap:-1px}.done .chip{cursor:default;border-radius:0}
@@ -88,7 +88,8 @@ h1 span:nth-child(4){font-weight:500}h1 span:nth-child(5){font-weight:650}h1 spa
 .chip.land .w{animation:rise .3s both}.hand.deal .w{animation:rise .35s both}
 .foot{flex:none;display:flex;flex-direction:column;gap:10px;min-height:128px}
 .msg{text-wrap:balance;min-height:22px;text-align:center;font-size:15px;color:var(--soft)}
-#msg2{min-height:44px;display:grid;place-items:center}
+#msg2{min-height:44px;display:grid;place-items:center}.placed #msg2{min-height:22px}
+#blind{min-height:138px}
 .go{width:100%;min-height:52px;border-radius:12px;background:var(--plum);color:var(--on-plum);font:600 19px/1 Aleo,Rockwell,serif;box-shadow:3px 4px 0 var(--plum-deep);transition:transform .1s,box-shadow .1s}
 .go:active{transform:translate(3px,4px);box-shadow:none}
 .link{min-height:44px;padding:0 12px;font-size:15px;font-weight:600;color:var(--soft)}
@@ -172,7 +173,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-l
 .tools{flex-wrap:wrap;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .tools .link{padding:0 4px;font-size:14px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-height:655px){.app{padding-top:8px;gap:7px}.foot{gap:7px;min-height:116px}.go{min-height:46px}.card{min-height:276px;padding-block:7px}.done .card{min-height:226px}.done .end{padding-block:4px 6px}.res h2{font-size:22px}.res.top h2{font-size:26px}.pick button{min-height:92px;padding:8px}.pick svg{height:24px}.pick .lives{height:24px}.lives .ember{width:26px;height:26px}.saved{width:40px;height:40px;margin-bottom:2px}.saved .ember{width:28px;height:28px}.pick b{margin-top:4px}.picking .d{display:none}.picking .card{min-height:206px}.done .w{font-size:17px;line-height:1.05}.done .d{line-height:1.12;margin:0}}
+@media(max-height:655px){#blind{min-height:126px}.app{padding-top:8px;gap:7px}.foot{gap:7px;min-height:116px}.go{min-height:46px}.card{min-height:276px;padding-block:7px}.done .card{min-height:226px}.done .end{padding-block:4px 6px}.res h2{font-size:22px}.res.top h2{font-size:26px}.pick button{min-height:92px;padding:8px}.pick svg{height:24px}.pick .lives{height:24px}.lives .ember{width:26px;height:26px}.saved{width:40px;height:40px;margin-bottom:2px}.saved .ember{width:28px;height:28px}.pick b{margin-top:4px}.picking .d{display:none}.picking .card{min-height:206px}.done .w{font-size:17px;line-height:1.05}.done .d{line-height:1.12;margin:0}}
 /* Open and upright (unfolded phone, small tablet): same single column, scaled up. */
 @media(min-width:600px) and (min-height:760px) and (max-aspect-ratio:1/1){
   .app{max-width:560px;gap:20px}h1{font-size:54px}.sub,.status,.end{font-size:17px}.card{max-height:640px;padding:14px 16px}
