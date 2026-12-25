@@ -143,11 +143,17 @@ h1 span:nth-child(4){font-weight:500}h1 span:nth-child(5){font-weight:650}h1 spa
 .sheet h2{font:600 26px/1.1 Aleo,Rockwell,serif;text-align:center}
 .sheet>p{text-align:center;color:var(--soft);font-size:16px;margin:0 4px 18px;text-wrap:balance}
 .x{position:absolute;right:8px;top:8px;width:44px;height:44px;font-size:26px;line-height:1;color:var(--muted)}
-.demo{position:relative;height:156px;margin:18px 0 16px;font:21px/48px Aleo,Rockwell,serif;animation:demo 4.6s linear infinite}
-.demo div{box-shadow:inset 0 0 0 1px var(--edge0,transparent);position:absolute;inset:0 0 auto 0;height:48px;padding:0 18px;border-radius:14px}
-.demo div:nth-child(1){background:var(--c0);color:var(--t0);font-weight:370;animation:warm 4.6s ease-in-out infinite}
-.demo div:nth-child(2){top:54px;background:var(--c2);color:var(--t2);font-weight:500;animation:hot 4.6s ease-in-out infinite}
-.demo div:nth-child(3){top:108px;background:var(--c4);color:var(--t4);font-weight:700;z-index:1;animation:drag 4.6s ease-in-out infinite}
+.demo{position:relative;height:156px;margin:18px 0 16px;font:21px/48px Aleo,Rockwell,serif;animation:demo 5.2s linear infinite}
+.demo div{display:flex;align-items:center;justify-content:space-between;box-shadow:inset 0 0 0 1px var(--edge0,transparent);position:absolute;inset:0 0 auto 0;height:48px;padding:0 16px 0 18px;border-radius:14px}
+.demo svg{flex:none;opacity:.55}
+.demo .hand-cue{position:absolute;right:-2px;top:18px;overflow:visible;opacity:0;transform-origin:37% 17%;animation:hand 5.2s ease-in-out infinite}
+.hand-cue path{fill:#fff;stroke:#4A2039;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.hand-cue circle{fill:none;stroke:currentColor;stroke-width:1.5;opacity:0;transform-origin:11px 5px;animation:press 5.2s ease-out infinite}
+.demo div:nth-child(1){background:var(--c0);color:var(--t0);font-weight:370;animation:warm 5.2s ease-in-out infinite}
+.demo div:nth-child(2){top:54px;background:var(--c2);color:var(--t2);font-weight:500;animation:hot 5.2s ease-in-out infinite}
+.demo div:nth-child(3){top:108px;background:var(--c4);color:var(--t4);font-weight:700;z-index:1;animation:drag 5.2s ease-in-out infinite}
+@keyframes hand{0%,4%{opacity:0;transform:translate(12px,20px)}11%{opacity:1;transform:none}15%,52%{opacity:1;transform:scale(.88)}57%{opacity:1;transform:none}65%,100%{opacity:0;transform:translate(12px,20px)}}
+@keyframes press{0%,12%{opacity:0;transform:scale(.5)}15%{opacity:.9}24%,100%{opacity:0;transform:scale(2.6)}}
 @keyframes demo{0%,100%{opacity:0}5%,94%{opacity:1}}
 @keyframes warm{0%,24%{transform:translateY(var(--ds,54px));background:var(--c2);color:var(--t2);font-weight:500}34%{transform:none;background:var(--c0);color:var(--t0);font-weight:370}}
 @keyframes hot{0%,38%{transform:translateY(var(--ds,54px));background:var(--c4);color:var(--t4);font-weight:700}48%{transform:none;background:var(--c2);color:var(--t2);font-weight:500}}
@@ -189,6 +195,8 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-l
 @media(min-width:560px) and (min-aspect-ratio:1/1) and (min-height:500px){.app{padding-block:28px 32px;row-gap:12px}.card{padding:14px 16px}.app .w,.app.done .w,.app.lost .w{font-size:24px;line-height:1.15}.app .d,.app.done .d,.app.lost .d{font-size:15px}.app.picking .d{display:block}.res h2{font-size:30px}.res.top h2{font-size:38px}}
 @media(min-width:560px) and (min-aspect-ratio:1/1) and (max-height:430px){h1{font-size:32px}.end{font-size:13px}.end,.end+.strip+.end{padding-block:3px 5px}.pick button{min-height:84px}.res.top h2{font-size:24px}.app .d{display:none}.saved{display:none}.foot{gap:6px}}
 @media(min-width:800px) and (min-aspect-ratio:1/1){.scrim{padding-left:calc(50% + 16px)}#shot{max-height:46svh}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  /* The loop would flicker at that speed, so show the words already in order. */
+  .demo,.demo *{animation:none!important}}
 
 .app.wait{justify-content:center;text-align:center;font:500 19px/1.4 Aleo,Rockwell,serif}

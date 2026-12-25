@@ -1,4 +1,5 @@
 import { IS_PAGE } from '../lib/page';
+import { Grip, Hand } from './icons';
 import Sheet from './Sheet';
 
 // Same shape as MELD's How to play. The creator tools only show in development, on the private
@@ -8,7 +9,11 @@ export default function HowToPlay({ first, tools, onClose, onBoard, onSample, on
     <Sheet boxId="scrim" id="sheet" labelledBy="howT" closeId="close" onClose={onClose}>
       <h2 id="howT">How to play</h2>
       <p className="lead">Five words. Put them in order.</p>
-      <div className="demo" aria-hidden="true"><div>warm</div><div>hot</div><div>scorching</div></div>
+      <div className="demo" aria-hidden="true">
+        <div>warm<Grip /></div>
+        <div>hot<Grip /></div>
+        <div>scorching<Grip /><Hand /></div>
+      </div>
       <ul className="rules">
         <li>Drag the words from one end of the scale to the other.</li>
         <li>Each check says how many are right. You get <b>3 tries</b>.</li>
