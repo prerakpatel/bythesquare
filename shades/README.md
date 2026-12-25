@@ -8,8 +8,8 @@ midnight, the same for everyone.
 
 - **Branch:** `shades` in `prerakpatel/bythesquare`.
 - **Folder:** `shades/`. The whole game is in here. Work only in this folder.
-- **MELD is live and shares this repo.** On this branch it sits at the root, and its site builds from there. Pull
-  request 6 moves it into `meld/`. Either way, don't move, edit or delete anything outside `shades/`.
+- **MELD is live and shares this repo.** It has its own folder, `meld/`, and its own Vercel project. Don't move, edit
+  or delete anything outside `shades/`.
 - Don't merge to `main` or open a pull request until Prerak asks.
 - Prerak looks after the design and checks things on an iPhone, without running any code. Send something
   to open, not commands to run. Keep replies short and in plain words.
@@ -104,9 +104,8 @@ doesn't open tomorrow's board.
 **Creator tools** (jump to a board, see a full ring, try a blind round, start today over) are at the
 bottom of How to play. They always show with `npm run dev`. On the real site, tap the Shades name seven times.
 
-**One thing to know about MELD's build:** Tailwind reads every file in the repo, this folder included, and turns
-words that look like its class names into styles. So before a merge to `main`, build MELD with and without
-this folder and compare the two `dist` folders. If a board's word causes a difference, it only adds an unused style, but check.
+**MELD's build ignores this folder.** Tailwind only reads files inside `meld/` now. On December 25, 2026, MELD's build came out
+identical with and without `shades/` beside it.
 
 ## Boards
 
