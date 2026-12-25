@@ -1,0 +1,14 @@
+M|Interest|Least keen|Most keen|1|indifferent=does not care either way|curious=wants to know more|interested=paying real attention|fascinated=cannot look away|obsessed=thinks of nothing else
+H|Age|Newest|Oldest|-|recent=from not long ago|dated=a little out of fashion|antique=old enough to collect|ancient=from the earliest civilizations|prehistoric=from before written history
+M|Crowds|Emptiest|Fullest|-|deserted=nobody there|quiet=only a few people|busy=plenty of people|crowded=uncomfortably full|packed=no room for one more
+H|Rain|Lightest|Heaviest|3|mist=fine drops that hang in the air|drizzle=very light rain|shower=a short spell of rain|downpour=a sudden heavy rain|deluge=rain heavy enough to flood
+M|Closeness|Most distant|Closest|-|stranger=someone you have never met|acquaintance=someone you know slightly|friend=someone you like and trust|confidant=a friend who knows your secrets|soulmate=the person who fits you best
+H|Horse|Slowest|Fastest|-|halt=standing still|walk=the slowest pace|trot=a steady, bouncing pace|canter=a smooth, easy run|gallop=flat out
+M|Price|Cheapest|Dearest|-|free=costs nothing|cheap=costs little|reasonable=a fair price|pricey=costs more than you would like|exorbitant=far beyond a fair price
+H|Persuasion|Gentlest|Most forceful|3|hint=say it without saying it|suggest=put it forward as an idea|urge=push someone to do it|insist=refuse to take no|demand=order it
+M|Hunger|Fullest|Hungriest|-|stuffed=too full to eat any more|full=had enough to eat|peckish=slightly hungry|hungry=ready for a meal|ravenous=extremely hungry
+H|Breakage|Least broken|Most broken|1|scratch=mark the surface|chip=knock a small piece off|crack=split without falling apart|shatter=break into many pieces|pulverize=crush to powder
+M|Fear|Calmest|Most afraid|1|relaxed=no worries|uneasy=slightly worried|nervous=worried about what may come|scared=afraid|terrified=extremely afraid
+H|Time|Shortest|Longest|-|decade=ten years|generation=about 25 years|century=100 years|millennium=1,000 years|eon=too long to count
+M|Light|Darkest|Brightest|2|pitch-black=no light at all|dark=hardly any light|gloomy=poorly lit|dim=not very bright|bright=plenty of light
+H|Wind|Stillest|Fiercest|2|calm=no wind at all|breeze=a light, pleasant wind|gale=a very strong wind|storm=stronger again, with damage|hurricane=the top of the wind scale

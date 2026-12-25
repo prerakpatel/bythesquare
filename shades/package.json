@@ -1,0 +1,25 @@
+{
+  "name": "shades",
+  "author": "Prerak Patel",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:page": "vite build --mode page && node scripts/inline_page.mjs",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "boards:check": "node scripts/check_boards.mjs",
+    "boards:pack": "node scripts/check_boards.mjs && node scripts/pack_boards.mjs"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "oxlint": "^1.99.0",
+    "vite": "^8.4.6"
+  }
+}

@@ -1,0 +1,10 @@
+B|Difficulty|Easiest|Hardest|-|effortless=no trouble at all|easy=little trouble|tricky=needs some care|hard=takes real effort|impossible=cannot be done
+B|Water|Smallest|Largest|-|puddle=left by the rain|pond=small and still|lake=large, with land all round|sea=salt water, part of an ocean|ocean=the largest there is
+B|Voice|Quietest|Loudest|-|whisper=breath, hardly any voice|mutter=low and unclear|speak=an ordinary voice|shout=a raised voice|scream=as loud as a voice goes
+B|Places|Smallest|Largest|-|hamlet=a few houses|village=larger than a hamlet|town=larger than a village|city=larger than a town|metropolis=a very large city
+B|Affection|Coolest|Warmest|2|tolerate=put up with|like=enjoy|love=care for deeply|adore=love very much|worship=love beyond all reason
+B|Sleep|Most awake|Deepest asleep|-|alert=wide awake|drowsy=half asleep|dozing=sleeping lightly|asleep=properly sleeping|comatose=cannot be woken
+B|Cold|Mildest|Coldest|-|mild=pleasant, neither warm nor cold|cool=a little cold, often welcome|chilly=cold enough to notice|cold=low in temperature|freezing=cold enough for ice
+B|On foot|Slowest|Fastest|-|stroll=walk without hurrying|walk=go at an ordinary pace|jog=run slowly and steadily|run=faster than a jog|sprint=run flat out, not for long
+B|Wetness|Driest|Wettest|-|parched=dried out completely|dry=no moisture on it|damp=slightly wet|wet=covered in water|soaked=wet right through
+B|Noise|Quietest|Loudest|-|silent=no sound at all|quiet=little sound|loud=a lot of sound|blaring=harshly loud|deafening=too loud to hear anything else
