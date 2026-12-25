@@ -20,4 +20,6 @@ npm run dev
 
 Every game deploys from `main`. Each has its own Vercel project connected to this repo, with **Root Directory** (Settings → Build and Deployment) set to the game's folder, for example `meld`.
 
+That setting also decides where Vercel looks for server functions: `meld/api/today.js` is served at `/api/today`. If a build fails with `vite: command not found` (exit 127), check Root Directory first.
+
 To add a game, give it a new folder here and a new Vercel project with that folder as its Root Directory.
