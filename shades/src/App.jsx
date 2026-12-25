@@ -53,7 +53,7 @@ function Game({ resume }) {
   const [sel, setSel] = useState(null);
   const [flash, setFlash] = useState({});
   const [hover, setHover] = useState(null);
-  const [msg, setMsg] = useState(() => (round ? '' : openingLine(game)));
+  const [msg, setMsg] = useState(() => (round ? roundLine(round) : openingLine(game)));
   const [live, setLive] = useState('');
   const [streak, setStreak] = useState(() => ({ n: liveStreak(), grew: false }));
   const [open, setOpen] = useState(() => (hasSeenHowTo() ? null : { sheet: 'help', first: true }));
@@ -88,7 +88,7 @@ function Game({ resume }) {
     if (r.over) return '';
     if (r.i === 0) return 'Choose a space. Words stay where you put them, with one swap at the end.';
     if (r.i < 5) return `“${blindBoard(r.n).words[r.seq[r.i - 1]][0]}” is fixed. Here is the next word.`;
-    return r.swapped ? 'Swapped. Finish when you are ready.' : 'You get one swap. Tap two words, or finish.';
+    return r.swapped ? 'Swapped. Finish when you are ready.' : 'One swap: drag a word onto another.';
   }
 
   // A new day while the page stayed open deals the new board. Otherwise the countdown refreshes.
@@ -220,14 +220,33 @@ function Game({ resume }) {
   }
   function tapPlace(p) {
     if (round.over || stage) return;
-    if (round.i < 5) { if (round.slots[p] === null) place(p); return; }
-    if (round.swapped) return;
-    if (sel === null) { setSel(p); say(`Now tap the word to swap with “${board.words[round.slots[p]][0]}”.`); return; }
-    setSel(null);
-    if (sel === p) { say('You get one swap. Tap two words, or finish.'); return; }
-    const r = { ...round, slots: swap(round.slots, p, sel), swapped: true };
-    keepRound(r);
+    if (round.slots[p] === null) { place(p); return; }
+    if (round.i < 5 || round.swapped) { stuck(p); return; }
+    if (sel === null) { setSel(p); say(`Tap a word to swap with “${board.words[round.slots[p]][0]}”.`); return; }
+    if (sel === p) { setSel(null); say(roundLine(round)); return; }
+    swapPlaces(p, sel);
     blink({ [p]: 'land', [sel]: 'land' });
+  }
+  // A placed word that can't move says why, instead of doing nothing.
+  function stuck(p) {
+    if (round.over || stage) return;
+    blink({ [p]: 'no' });
+    say(round.i < 5 ? 'Words stay put for now. You get one swap at the end.' : 'You have used your swap.');
+  }
+  function swapPlaces(a, b) {
+    if (round.over || stage || round.i < 5 || round.swapped) return;
+    const r = { ...round, slots: swap(round.slots, a, b), swapped: [a, b] };
+    setSel(null);
+    keepRound(r);
+    say(roundLine(r));
+  }
+  // Nothing has been checked yet, so taking the swap back gives nothing away.
+  function undoSwap() {
+    if (round.over || stage || !Array.isArray(round.swapped)) return;
+    const [a, b] = round.swapped;
+    const r = { ...round, slots: swap(round.slots, a, b), swapped: false };
+    keepRound(r);
+    blink({ [a]: 'land', [b]: 'land' });
     say(roundLine(r));
   }
   function finishBlind() {
@@ -294,7 +313,7 @@ function Game({ resume }) {
         <section className="card" id="card" aria-label={round ? 'Blind round' : "Today's words"}>
           <p className="end" id="from">{board.from}</p>
           {round
-            ? <BlindStrip key={`b${deal}`} stripRef={strip} board={board} round={round} over={over} stage={stage} sel={sel} flash={flash} hover={hover} onTap={tapPlace} />
+            ? <BlindStrip key={`b${deal}`} stripRef={strip} board={board} round={round} over={over} stage={stage} sel={sel} flash={flash} hover={hover} onTap={tapPlace} onSwap={swapPlaces} onStuck={stuck} />
             : <WordStrip key={`d${deal}`} stripRef={strip} board={board} game={game} over={over} stage={stage} sel={sel} flash={flash} onOrder={onOrder} onTap={tapWord} onKey={keyWord} />}
           <p className="end" id="to">{board.to}</p>
         </section>
@@ -304,11 +323,16 @@ function Game({ resume }) {
             on={{ blindAgain: () => openRound(game.bonus), today: () => openGame(game), ringLink: () => showRing(ring()), another, back: openToday }}
           />
         ) : round ? (
-          <div className="foot" id="blind">
+          <div className={`foot${round.i > 4 ? ' placed' : ''}`} id="blind">
             <p className="msg" id="msg2">{msg}</p>
             {round.i < 5
               ? <Hand word={board.words[round.seq[round.i]][0]} round={round} stripRef={strip} dealt={flash.hand} onHover={setHover} onPlace={place} onHint={() => say('Tap a space above, or drag this word there.')} />
-              : <button className="go" id="finish" onClick={finishBlind}>Finish</button>}
+              : (
+                <>
+                  <button className="go" id="finish" onClick={finishBlind}>Finish</button>
+                  <div className="row"><button className="link" id="undo" style={{ visibility: Array.isArray(round.swapped) && !stage ? 'visible' : 'hidden' }} onClick={undoSwap}>Undo swap</button></div>
+                </>
+              )}
           </div>
         ) : (
           <div className="foot" id="play">
