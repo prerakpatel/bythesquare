@@ -6,11 +6,12 @@ midnight, the same for everyone.
 
 **Read this first if you are a new session.** It is the full handover.
 
-- **Branch:** `shades` in `prerakpatel/bythesquare`.
+- **Branch:** start from `main` in `prerakpatel/bythesquare`, and make changes through a pull request to `main`. The old
+  `shades` branch is retired.
 - **Folder:** `shades/`. The whole game is in here. Work only in this folder.
 - **MELD is live and shares this repo.** It has its own folder, `meld/`, and its own Vercel project. Don't move, edit
   or delete anything outside `shades/`.
-- Don't merge to `main` or open a pull request until Prerak asks.
+- **Merging to `main` puts Shades live.** Don't merge until Prerak asks.
 - Prerak looks after the design and checks things on an iPhone, without running any code. Send something
   to open, not commands to run. Keep replies short and in plain words.
 
@@ -24,8 +25,8 @@ There are 948 daily boards: 908 on the calendar, through June 18, 2029, and the 
 "Play another", so practice never gives away a coming day. After that the calendar starts over. The blind
 round has 322 boards of its own.
 
-It is on Vercel, in its own project, with the production branch and the root directory both set to `shades`. **Every
-push to `shades` goes live.** Its address is `https://shades.bythesquare.app`. The link preview in `index.html` spells
+It is on Vercel, in its own project, with the root directory set to `shades` and the production branch set to `main`.
+It builds only when something in `shades/` changes. Its address is `https://shades.bythesquare.app`. The link preview in `index.html` spells
 that address out, so change it there too if the address ever changes.
 
 Still to do:
