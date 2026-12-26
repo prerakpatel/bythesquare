@@ -1,5 +1,8 @@
 // The rules of the game, with no screen in them.
 export const TRIES = 3;
+export const SWAPS = 2;                            // in a blind round, once all five words are placed
+// A round saved before December 26, 2026 has `swapped` (one swap, used or not) in place of a count.
+export const swapsLeft = (round) => SWAPS - (round.swaps ?? (round.swapped ? 1 : 0));
 const PLACES = [0, 1, 2, 3, 4];
 
 // May word (by index) sit at this place? True for its own place, or either way round in a close pair.
