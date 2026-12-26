@@ -63,14 +63,18 @@ export function BlindStrip({ stripRef, board, round, over, stage, sel, flash, ho
     if (d.stuck) return;
     const from = chips.current[p];
     const to = chips.current[d.to];
+    const middle = (el) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
     if (e.type === 'pointerup' && d.to !== p && canSwap && !stage) {
-      // The two buttons trade words, so the word let go is now in the other one. Start that one
-      // under the finger, and let it glide home from there.
+      // The two buttons trade words. Start each one where its new word was just drawn, and let both glide home.
+      const a = middle(from);
+      const b = middle(to);
       from.style.removeProperty('--dy');
-      to.style.setProperty('--dy', `${d.dy - (d.to - p) * d.step}px`);
       flushSync(() => { onSwap(p, d.to); setHeld({ landed: d.to }); });
+      to.style.setProperty('--dy', `${a - middle(to)}px`);
+      from.style.setProperty('--dy', `${b - middle(from)}px`);
       void to.offsetWidth;
       to.style.removeProperty('--dy');
+      from.style.removeProperty('--dy');
     } else from.style.removeProperty('--dy');
     setHeld(null);
   };
@@ -107,13 +111,14 @@ export function BlindStrip({ stripRef, board, round, over, stage, sel, flash, ho
   );
 }
 
-// The word in your hand: drag it up to a space, or tap the space.
-export function Hand({ word, round, stripRef, dealt, onHover, onPlace, onHint }) {
+// The word in your hand: drag it up to a space, or tap the space. Each word gets a new one of these,
+// so the next word appears in place and never slides back from where the last was dropped.
+export function Hand({ word, round, stripRef, onHover, onPlace, onHint }) {
   const ref = useRef(null);
   const drag = useRef(null);
   const dragEnd = useRef(0);
   const [over, setOver] = useState(null);
-  const [held, setHeld] = useState(false);
+  const [held, setHeld] = useState(null);           // null until it's first dragged, so it only fades in once
 
   useEffect(() => {
     const el = ref.current;
@@ -148,17 +153,18 @@ export function Hand({ word, round, stripRef, dealt, onHover, onPlace, onHint })
   const up = (e) => {
     const d = drag.current;
     if (!d || e.pointerId !== d.id) return;
+    if (e.type === 'pointerup') move(e);           // a quick flick can let go past the last move
     drag.current = null;
-    setHeld(false);
     hover(null);
     if (!d.on) return;
+    setHeld(false);
     dragEnd.current = Date.now();
-    ref.current.style.transform = '';
     if (e.type === 'pointerup' && d.p !== null) onPlace(d.p);
+    else ref.current.style.transform = '';         // a miss glides home
   };
   return (
     <button
-      ref={ref} id="hand" className={`hand${held ? ' drag' : ''}${dealt ? ' deal' : ''}`} data-c={over ?? undefined}
+      ref={ref} id="hand" className={`hand${held === null ? ' next' : held ? ' drag' : ''}`} data-c={over ?? undefined}
       onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
       onClick={() => { if (Date.now() - dragEnd.current > 350) onHint(); }}
     ><span className="w">{word}</span></button>

@@ -72,6 +72,7 @@ h1 span:nth-child(4){font-weight:500}h1 span:nth-child(5){font-weight:650}h1 spa
 .chip.no>*{animation:shake .4s}
 /* Blind round: the padlock pops in as a word is placed. Once both swaps are used, all five press shut, top to bottom. */
 .chip.pinned svg{opacity:1;animation:pop .35s cubic-bezier(.2,.9,.3,1.5) both}
+.chip.pinned:not(.sealed) svg{animation-delay:.2s}
 .chip.sealed{animation:seal .34s calc(.22s + var(--n)*50ms) both}.chip.sealed svg{animation-delay:calc(.22s + var(--n)*50ms)}
 @keyframes seal{45%{scale:.965}}
 .chip.yes svg{animation:pop .35s cubic-bezier(.2,.9,.3,1.5)}
@@ -96,7 +97,9 @@ h1 span:nth-child(4){font-weight:500}h1 span:nth-child(5){font-weight:650}h1 spa
 .hand .w{font-weight:500}
 .hand.drag{position:relative;z-index:9;box-shadow:0 14px 28px var(--lift);transition:background-color .15s,color .15s}
 .hand[data-c="0"]{background:var(--c0);color:var(--t0)}.hand[data-c="1"]{background:var(--c1);color:var(--t1)}.hand[data-c="2"]{background:var(--c2);color:var(--t2)}.hand[data-c="3"]{background:var(--c3);color:var(--t3)}.hand[data-c="4"]{background:var(--c4);color:var(--t4)}
-.chip.land .w{animation:rise .3s both}.hand.deal .w{animation:rise .35s both}
+.chip.land .w{animation:rise .3s both}
+/* The next word, or Finish, waits for the last one to settle. */
+.next{animation:next .26s .26s both}@keyframes next{0%{opacity:0;scale:.94}}
 .foot{flex:none;display:flex;flex-direction:column;gap:10px;min-height:128px}
 .msg{text-wrap:balance;min-height:22px;text-align:center;font-size:15px;color:var(--soft)}
 #msg2{min-height:44px;display:grid;place-items:center}
@@ -239,6 +242,6 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-l
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   /* The loop would flicker at that speed, so show the words already in order. */
   .demo,.demo *{animation:none!important}
-  .chip.sealed,.chip.sealed svg,.once span,.invite,.inviting .help{animation-delay:0s!important}}
+  .chip.sealed,.chip.pinned svg,.next,.once span,.invite,.inviting .help{animation-delay:0s!important}}
 
 .app.wait{justify-content:center;text-align:center;font:500 19px/1.4 Aleo,Rockwell,serif}

@@ -17,6 +17,7 @@ import { askToAdd, leaveCopy, mayInvite } from './lib/home';
 import { IS_PAGE, latest } from './lib/page';
 import { ring, sampleRing } from './lib/ring';
 import { accepts, blindOrder, flawless, jumble, lastMarks, mark, moveWord, openPlaces, solve, SWAPS, swapsLeft, TRIES } from './lib/rules';
+import { settleInto } from './lib/settle';
 import { outcome, sharePicture, shareText } from './lib/shareCard';
 import { alive, answerHome, bumpStreak, hasAnsweredHome, hasLifeToday, hasSeenHowTo, liveStreak, loadGame, loadStats, markHowToSeen, memory, recordResult, resetDay, saveGame, saveLife } from './lib/storage';
 
@@ -223,9 +224,7 @@ function Game({ resume }) {
     const slots = [...round.slots];
     slots[p] = round.seq[round.i];
     const r = { ...round, slots, i: round.i + 1 };
-    keepRound(r);
-    blink({ [p]: 'land', hand: true });
-    say(roundLine(r));
+    settleInto(strip.current, p, document.getElementById('hand'), () => { keepRound(r); say(roundLine(r)); });
   }
   function tapPlace(p) {
     if (round.over || stage) return;
@@ -338,8 +337,8 @@ function Game({ resume }) {
               ? <p className="msg once" id="msg2" key={msg}><b>{msg.split('\n')[0]}</b><span>{msg.split('\n')[1]}</span></p>
               : <p className="msg" id="msg2">{msg}</p>}
             {round.i < 5
-              ? <Hand word={board.words[round.seq[round.i]][0]} round={round} stripRef={strip} dealt={flash.hand} onHover={setHover} onPlace={place} onHint={() => say('Tap a space above, or drag this word there.')} />
-              : <button className={`go${swapsLeft(round) ? ' quiet' : ''}`} id="finish" onClick={finishBlind}>Finish</button>}
+              ? <Hand key={round.i} word={board.words[round.seq[round.i]][0]} round={round} stripRef={strip} onHover={setHover} onPlace={place} onHint={() => say('Tap a space above, or drag this word there.')} />
+              : <button className={`go next${swapsLeft(round) ? ' quiet' : ''}`} id="finish" onClick={finishBlind}>Finish</button>}
           </div>
         ) : (
           <div className="foot" id="play">

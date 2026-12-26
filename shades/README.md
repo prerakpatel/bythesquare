@@ -207,6 +207,7 @@ src/lib/ring.js         the ring of chips
 src/lib/shareCard.js    the share picture and text
 src/lib/drawChip.js     draws one paint chip
 src/lib/flecks.js       paint flecks after a win
+src/lib/settle.js       a word settling into its space in the blind round
 src/lib/analytics.js    Umami, off until it has a site id
 src/index.css           all the styles, with the colors at the top
 ```
