@@ -204,6 +204,21 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-l
 @media(max-height:759px){.done .foot{gap:7px}.done .end{padding-block:4px 7px}.done .end+.strip+.end{padding-block:7px 4px}.done .w{font-size:18px;line-height:1.1}.done .d{line-height:1.2;margin:0}.done .strip{--pad:6px}}
 @media(max-height:699px){.pick button{min-height:0;padding:9px 8px 8px}.pick svg,.pick .lives{height:28px}.pick b{margin-top:5px}}
 @media(max-height:655px){.app{padding-top:8px;gap:7px}.foot{gap:7px;min-height:116px}.go{min-height:46px}.card{min-height:276px;padding-block:7px}.res h2{font-size:22px}.res.top h2{font-size:26px}.pick button{padding:8px}.pick svg{height:24px}.pick .lives{height:24px}.lives .ember{width:26px;height:26px}.pick b{margin-top:4px}}
+/* The Home Screen invitation floats over the title and date, and covers nothing else. */
+.appicon{flex:none;border-radius:11px;box-shadow:0 0 0 1px var(--line)}
+.invite{position:absolute;z-index:6;inset:-4px -4px auto;height:calc(100% + 8px);min-height:62px;display:flex;align-items:center;text-align:left;background:var(--sheet);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 28px var(--lift);animation:drop .5s 1.8s cubic-bezier(.2,.9,.3,1.1) both}
+.invite>#inviteOpen{flex:1;height:100%;padding:0 0 0 10px;display:flex;align-items:center;gap:12px;text-align:left;font-size:14px;line-height:1.35;color:var(--soft);border-radius:18px}
+.invite b{color:var(--plum);white-space:nowrap}
+.invite .x{position:static;flex:none}
+.inviting .help{animation:gone 0s 2.3s both}
+@keyframes drop{0%{transform:translateY(-130%);opacity:0;visibility:hidden}}
+@keyframes gone{100%{visibility:hidden}}
+#homeSheet>.appicon{display:block;width:64px;height:64px;margin:4px auto 12px;border-radius:15px}
+.steps{list-style:none;counter-reset:s;margin:18px 0 16px;display:grid;gap:12px;font-size:16px;line-height:1.35}
+.steps li{counter-increment:s;position:relative;padding-left:40px;min-height:28px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:600 15px/1 Aleo,Rockwell,serif;background:var(--c1);color:var(--t1)}
+.steps li:nth-child(2)::before{background:var(--c2);color:var(--t2)}.steps li:nth-child(3)::before{background:var(--c3);color:var(--t3)}
+.steps small{display:block;font-size:13.5px;color:var(--muted)}.shareicon{color:var(--plum);vertical-align:-3px;margin-left:3px}
 /* Open and upright (unfolded phone, small tablet): same single column, scaled up. */
 @media(min-width:600px) and (min-height:760px) and (max-aspect-ratio:1/1){
   .app{max-width:560px;gap:20px}h1{font-size:54px}.sub,.status,.end{font-size:17px}.card{max-height:640px;padding:14px 16px}
@@ -224,6 +239,6 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-l
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   /* The loop would flicker at that speed, so show the words already in order. */
   .demo,.demo *{animation:none!important}
-  .chip.sealed,.chip.sealed svg,.once span{animation-delay:0s!important}}
+  .chip.sealed,.chip.sealed svg,.once span,.invite,.inviting .help{animation-delay:0s!important}}
 
 .app.wait{justify-content:center;text-align:center;font:500 19px/1.4 Aleo,Rockwell,serif}

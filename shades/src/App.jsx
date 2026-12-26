@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { BlindStrip, Hand } from './components/BlindRound';
 import Header from './components/Header';
+import { HomeInvite, HomeSheet } from './components/HomeInvite';
 import HowToPlay from './components/HowToPlay';
 import Result from './components/Result';
 import RingSheet from './components/RingSheet';
@@ -12,11 +13,12 @@ import { blindBoard, boardFor, dayLabel, drawBlind, nextPractice } from './lib/b
 import { dateKey, dayNo, getVerifiedDate, nextIn, today } from './lib/clock';
 import { fontsIn } from './lib/drawChip';
 import { flecks, isStill } from './lib/flecks';
+import { askToAdd, leaveCopy, mayInvite } from './lib/home';
 import { IS_PAGE, latest } from './lib/page';
 import { ring, sampleRing } from './lib/ring';
 import { accepts, blindOrder, flawless, jumble, lastMarks, mark, moveWord, openPlaces, solve, TRIES } from './lib/rules';
 import { outcome, sharePicture, shareText } from './lib/shareCard';
-import { alive, bumpStreak, hasLifeToday, hasSeenHowTo, liveStreak, loadGame, loadStats, markHowToSeen, memory, recordResult, resetDay, saveGame, saveLife } from './lib/storage';
+import { alive, answerHome, bumpStreak, hasAnsweredHome, hasLifeToday, hasSeenHowTo, liveStreak, loadGame, loadStats, markHowToSeen, memory, recordResult, resetDay, saveGame, saveLife } from './lib/storage';
 
 // A game that hasn't been touched. A life saved yesterday gives today one extra try.
 function freshGame(day, practice = false) {
@@ -61,6 +63,7 @@ function Game({ resume }) {
   const [streak, setStreak] = useState(() => ({ n: liveStreak(), grew: false }));
   const [open, setOpen] = useState(() => (hasSeenHowTo() ? null : { sheet: 'help', first: true }));
   const [creator, setCreator] = useState(import.meta.env.DEV || IS_PAGE);
+  const [answered, setAnswered] = useState(hasAnsweredHome); // the Home Screen invitation
   const [, tick] = useState(0);
   const strip = useRef(null);
   const timer = useRef(0);
@@ -71,6 +74,7 @@ function Game({ resume }) {
   const won = round ? round.won : game.won;
 
   useEffect(() => { latest.snapshot = () => ({ g: game, bl: round, mem: memory.get() }); }, [game, round]);
+  useEffect(leaveCopy, [game, round]);
   useEffect(() => () => { clearTimeout(timer.current); clearTimeout(flashTimer.current); }, []);
 
   const say = (t) => { setMsg(t); setLive(t); };
@@ -285,6 +289,14 @@ function Game({ resume }) {
   }
   const r = over ? result() : null;
 
+  // ---- the Home Screen invitation: after a real board, once any reward is chosen
+  const invite = over && !r.pick && !(round ?? game).practice && !answered && mayInvite();
+  const answer = (how) => { answerHome(); setAnswered(true); setOpen(null); track('home_screen', { how }); };
+  const addHome = async () => {
+    const added = await askToAdd();
+    if (added) answer('added'); else if (added === null) setOpen({ sheet: 'home' });
+  };
+
   // ---- popups
   const close = useCallback(() => setOpen((o) => { if (o?.sheet === 'help') markHowToSeen(); return null; }), []);
   const showRing = async (R) => { await fontsIn(); setOpen({ sheet: 'ring', ring: R }); };
@@ -297,14 +309,16 @@ function Game({ resume }) {
   const label = round ? (over ? 'Blind round' : round.i < 5 ? `Word ${round.i + 1} of 5` : 'All placed') : 'Tries left';
   const practice = round ? round.practice : game.practice;
   const tag = practice ? 'Practice' : `#${dayLabel(game.day)}`;
-  const cls = ['app', over && 'done', over && !won && 'lost', stage?.lose && 'ending', over && fused && 'fusing'].filter(Boolean).join(' ');
+  const cls = ['app', over && 'done', over && !won && 'lost', stage?.lose && 'ending', over && fused && 'fusing', invite && 'inviting'].filter(Boolean).join(' ');
   return (
     <>
       <main className={cls} id="app" inert={!!open}>
         <Header
           tag={tag} rest={round ? 'Blind round' : practice ? board.theme : today().toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}
           onHelp={() => setOpen({ sheet: 'help' })} onSecret={() => setCreator((c) => !c)}
-        />
+        >
+          {invite && <HomeInvite onOpen={addHome} onDismiss={() => answer('dismissed')} />}
+        </Header>
         <StatusBar label={label} tries={round ? undefined : game.tries} max={round ? undefined : game.max} streak={streak.n} grew={streak.grew} onRing={() => showRing(ring())} />
         <section className="card" id="card" aria-label={round ? 'Blind round' : practice ? 'Practice words' : "Today's words"}>
           <p className="end" id="from">{board.from}</p>
@@ -342,9 +356,10 @@ function Game({ resume }) {
           onBoard={(n) => { close(); openPractice(n); }}
           onSample={() => { close(); showRing(sampleRing()); }}
           onBlind={() => { close(); openRound(freshRound(drawBlind(board.theme), 1, true)); }}
-          onReset={() => { close(); resetDay(dayNo()); openDay(dayNo()); }}
+          onReset={() => { close(); resetDay(dayNo()); answerHome(false); setAnswered(false); openDay(dayNo()); }}
         />
       )}
+      {open?.sheet === 'home' && <HomeSheet streak={streak.n} onAdded={() => answer('added')} onClose={close} />}
       {open?.sheet === 'ring' && <RingSheet ring={open.ring} onClose={close} onShare={(canvas, text) => setOpen({ sheet: 'share', canvas, text, label: 'Share your ring' })} />}
       {open?.sheet === 'share' && <ShareSheet canvas={open.canvas} text={open.text} label={open.label} onClose={close} onSay={setLive} />}
       <div className="fx" id="fx" aria-hidden="true" />

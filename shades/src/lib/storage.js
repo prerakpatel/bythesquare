@@ -5,6 +5,7 @@ const GAMES = 'shades_games_v2';       // one saved game per day number
 const STATS = 'shades_stats_v1';
 const HOWTO = 'shades_howto_seen_v4';
 const BLIND_SEEN = 'shades_blind_seen_v1';
+const HOME = 'shades_home_v1';          // true once the Home Screen invitation is turned down or taken up
 const MAX_SAVED_GAMES = 400;           // the ring is read back from these, so keep plenty
 
 const mem = {};                        // stands in when the phone won't store anything
@@ -32,6 +33,9 @@ export const markHowToSeen = () => write(HOWTO, true);
 
 export const loadBlindSeen = () => read(BLIND_SEEN) ?? [];
 export const saveBlindSeen = (list) => write(BLIND_SEEN, list);
+
+export const hasAnsweredHome = () => read(HOME) === true;
+export const answerHome = (done = true) => write(HOME, done);
 
 export const loadStats = () => ({
   currentStreak: 0, longestStreak: 0, gamesPlayed: 0, gamesWon: 0, lastPlayedDate: null, ...(read(STATS) ?? {}),
@@ -65,6 +69,15 @@ export function bumpStreak() {
 // A saved life is one extra try tomorrow.
 export const saveLife = () => saveStats({ ...loadStats(), lifeFor: dateKey(shift(today(), 1)) });
 export const hasLifeToday = () => loadStats().lifeFor === dateKey(today());
+
+// The Home Screen version on an iPhone starts empty and is filled once (see home.js).
+export const hasSaved = () => read(STATS) !== null || read(GAMES) !== null;
+export function restoreSaved({ games, stats, blind }) {
+  write(GAMES, games);
+  saveStats(stats);
+  saveBlindSeen(blind);
+  markHowToSeen();
+}
 
 // For the creator tools only.
 export function resetDay(day) {
