@@ -16,13 +16,14 @@ export function BlindStrip({ stripRef, board, round, over, stage, sel, flash, ho
   const canSwap = round.i > 4 && !round.swapped && !round.over;
   const pinned = !canSwap && !over && !stage;      // a padlock means it can't move, a handle means it can
 
-  // A finger on the strip never scrolls or bounces the page.
+  // While playing, a finger on the strip never scrolls or bounces the page. Once it's over, it may.
   useEffect(() => {
+    if (over) return undefined;
     const el = stripRef.current;
     const stop = (e) => e.preventDefault();
     el.addEventListener('touchmove', stop, { passive: false });
     return () => el.removeEventListener('touchmove', stop);
-  }, [stripRef]);
+  }, [over, stripRef]);
 
   const down = (e, p) => {
     if (round.over || stage || drag.current || e.button > 0) return;

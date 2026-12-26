@@ -83,6 +83,10 @@ Please don't reopen these unless Prerak does.
   the screen changes.
 - **The saved life** is MELD's flame.
 - **Wide screens:** an open foldable shows two pages side by side.
+- **Finished words are never squashed.** Each keeps clear space above and below its text (`--pad` in `index.css`). When a
+  screen is too short, the page scrolls. **Once the words fuse, they never move or resize again**, whatever is tapped:
+  every ending shares one space below them, sized to the reward cards (`Result.jsx`). Check every ending at about 390 by 664 and
+  402 by 718, the room Safari leaves with its bars showing.
 
 ## Run it
 

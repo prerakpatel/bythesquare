@@ -28,13 +28,14 @@ export default function WordStrip({ stripRef, board, game, over, stage, sel, fla
     return () => clearTimeout(t);
   }, [order, busy, stage, stripRef]);
 
-  // A finger on the strip never scrolls or bounces the page.
+  // While playing, a finger on the strip never scrolls or bounces the page. Once it's over, it may.
   useEffect(() => {
+    if (over) return undefined;
     const el = stripRef.current;
     const stop = (e) => e.preventDefault();
     el.addEventListener('touchmove', stop, { passive: false });
     return () => el.removeEventListener('touchmove', stop);
-  }, [stripRef]);
+  }, [over, stripRef]);
 
   const down = (e, k) => {
     const from = game.order.indexOf(k);
