@@ -52,6 +52,7 @@ function Game({ resume }) {
   const [round, setRound] = useState(() => resume.bl ?? (game.bonus?.kind === 'blind' && !game.practice ? game.bonus : null)); // the blind round, when one is on screen
   const [deal, setDeal] = useState(0);                // a new number for each new board
   const [stage, setStage] = useState(null);           // the moment between the last check and the result
+  const [fused, setFused] = useState(false);         // the words closed up just now, not on an earlier visit
   const [sel, setSel] = useState(null);
   const [flash, setFlash] = useState({});
   const [hover, setHover] = useState(null);
@@ -79,7 +80,7 @@ function Game({ resume }) {
   const blink = (map) => { setFlash(map); clearTimeout(flashTimer.current); flashTimer.current = setTimeout(() => setFlash({}), 450); };
 
   // ---- dealing
-  const clear = () => { clearTimeout(timer.current); setStage(null); setSel(null); setHover(null); setFlash({}); setDeal((n) => n + 1); };
+  const clear = () => { clearTimeout(timer.current); setStage(null); setFused(false); setSel(null); setHover(null); setFlash({}); setDeal((n) => n + 1); };
   const openGame = (g) => { clear(); setGame(g); setRound(null); settleStreak(); say(openingLine(g)); };
   const openDay = (day) => openGame(loadGame(day) ?? freshGame(day));
   const openPractice = (day) => openGame(freshGame(day, true));
@@ -129,7 +130,7 @@ function Game({ resume }) {
     }, 1500);
     return undefined;
   }
-  function settle() { setStage(null); settleStreak(); setMsg(''); }
+  function settle() { setStage(null); setFused(true); settleStreak(); setMsg(''); }
 
   // ---- the daily board
   function finish(g, isWon, ok) {
@@ -296,7 +297,7 @@ function Game({ resume }) {
   const label = round ? (over ? 'Blind round' : round.i < 5 ? `Word ${round.i + 1} of 5` : 'All placed') : 'Tries left';
   const practice = round ? round.practice : game.practice;
   const tag = practice ? 'Practice' : `#${dayLabel(game.day)}`;
-  const cls = ['app', over && 'done', over && !won && 'lost', stage?.lose && 'ending', r?.pick && 'picking'].filter(Boolean).join(' ');
+  const cls = ['app', over && 'done', over && !won && 'lost', stage?.lose && 'ending', over && fused && 'fusing'].filter(Boolean).join(' ');
   return (
     <>
       <main className={cls} id="app" inert={!!open}>
