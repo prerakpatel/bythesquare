@@ -51,9 +51,9 @@ Later ideas, not work to start now:
   try is always kept for the player's own check.
 - **Right first time, with no help,** opens one choice:
   - **Blind round:** a different, easier board, one word at a time. Words stay where they're put, with
-    one swap at the end: drag a word onto another, or tap the two. The swap is final, so a drop that isn't clearly on
+    two swaps at the end: drag a word onto another, or tap the two. Swaps are final, so a drop that isn't clearly on
     another word puts it back. A padlock means a word can't move, a handle means it can; once
-    the swap is used, all five lock with a small pop and Finish turns solid. Winning adds 1 to the streak. Losing costs nothing.
+    both swaps are used, all five lock with a small pop and Finish turns solid. Winning adds 1 to the streak. Losing costs nothing.
   - **Save a life:** four tries tomorrow instead of three.
 - **Play another** is practice. It never touches the streak or the ring. A perfect practice board offers a blind
   round for fun, but not Save a life, because nothing carries over to tomorrow.

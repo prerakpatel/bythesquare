@@ -16,7 +16,7 @@ import { flecks, isStill } from './lib/flecks';
 import { askToAdd, leaveCopy, mayInvite } from './lib/home';
 import { IS_PAGE, latest } from './lib/page';
 import { ring, sampleRing } from './lib/ring';
-import { accepts, blindOrder, flawless, jumble, lastMarks, mark, moveWord, openPlaces, solve, TRIES } from './lib/rules';
+import { accepts, blindOrder, flawless, jumble, lastMarks, mark, moveWord, openPlaces, solve, SWAPS, swapsLeft, TRIES } from './lib/rules';
 import { outcome, sharePicture, shareText } from './lib/shareCard';
 import { alive, answerHome, bumpStreak, hasAnsweredHome, hasLifeToday, hasSeenHowTo, liveStreak, loadGame, loadStats, markHowToSeen, memory, recordResult, resetDay, saveGame, saveLife } from './lib/storage';
 
@@ -25,10 +25,10 @@ function freshGame(day, practice = false) {
   const max = TRIES + (!practice && hasLifeToday() ? 1 : 0);
   return { v: 2, day, practice, max, order: jumble(boardFor(day, practice), day), lock: [], tries: max, log: [], tried: [], over: false, won: false, bonus: null };
 }
-const freshRound = (n, day, practice) => ({ kind: 'blind', n, day, practice, seq: blindOrder(n), slots: [null, null, null, null, null], i: 0, swapped: false, over: false, won: false, right: 0 });
+const freshRound = (n, day, practice) => ({ kind: 'blind', n, day, practice, seq: blindOrder(n), slots: [null, null, null, null, null], i: 0, swaps: 0, over: false, won: false, right: 0 });
 const openingLine = (g) => (g.over ? '' : g.max > TRIES && !g.log.length ? 'You saved a life, so you have 4 tries.' : 'Drag the words into order, or tap two to swap.');
-// The moment the swap opens. The first line is the headline, the second says how, and that it's optional.
-const ONE_SWAP = 'You get one swap. Make it count.\nDrag a word onto another, or finish as is.';
+// What to say while there are swaps to use. The first line is the headline, the second says how, and that it's optional.
+const swapLine = (left) => `${left === SWAPS ? 'You get two swaps. Make them count.' : 'One swap left.'}\nDrag a word onto another, or finish as is.`;
 const cap = (w) => w[0].toUpperCase() + w.slice(1);
 const pairNote = (b) => (b.either === undefined ? '' : `${cap(b.words[b.either][0])} and ${b.words[b.either + 1][0]} count either way.`);
 const swap = (list, a, b) => { const next = [...list]; [next[a], next[b]] = [next[b], next[a]]; return next; };
@@ -93,9 +93,9 @@ function Game({ resume }) {
 
   function roundLine(r) {
     if (r.over) return '';
-    if (r.i === 0) return 'Tap a space for this word. It locks there, but you get one swap at the end.';
+    if (r.i === 0) return 'Tap a space for this word. It locks there, but you get two swaps at the end.';
     if (r.i < 5) return `“${blindBoard(r.n).words[r.seq[r.i - 1]][0]}” is locked. Now place this word.`;
-    return r.swapped ? 'Locked in. Finish to see how you did.' : ONE_SWAP;
+    return swapsLeft(r) ? swapLine(swapsLeft(r)) : 'Locked in. Finish to see how you did.';
   }
 
   // A new day while the page stayed open deals the new board. Otherwise the countdown refreshes.
@@ -230,7 +230,7 @@ function Game({ resume }) {
   function tapPlace(p) {
     if (round.over || stage) return;
     if (round.slots[p] === null) { place(p); return; }
-    if (round.i < 5 || round.swapped) { stuck(p); return; }
+    if (round.i < 5 || !swapsLeft(round)) { stuck(p); return; }
     if (sel === null) { setSel(p); say('Now tap the word to swap it with.'); return; }
     if (sel === p) { setSel(null); say(roundLine(round)); return; }
     swapPlaces(p, sel);
@@ -240,11 +240,11 @@ function Game({ resume }) {
   function stuck(p) {
     if (round.over || stage) return;
     blink({ [p]: 'no' });
-    say(round.i < 5 ? 'Words stay put for now. You get one swap at the end.' : 'Your swap is used. Finish to see how you did.');
+    say(round.i < 5 ? 'Words stay put for now. You get two swaps at the end.' : 'Both swaps are used. Finish to see how you did.');
   }
   function swapPlaces(a, b) {
-    if (round.over || stage || round.i < 5 || round.swapped) return;
-    const r = { ...round, slots: swap(round.slots, a, b), swapped: true };
+    if (round.over || stage || round.i < 5 || !swapsLeft(round)) return;
+    const r = { ...round, slots: swap(round.slots, a, b), swaps: SWAPS - swapsLeft(round) + 1 };
     setSel(null);
     keepRound(r);
     say(roundLine(r));
@@ -334,12 +334,12 @@ function Game({ resume }) {
           />
         ) : round ? (
           <div className="foot" id="blind">
-            {msg === ONE_SWAP
-              ? <p className="msg once" id="msg2" key="once"><b>{msg.split('\n')[0]}</b><span>{msg.split('\n')[1]}</span></p>
+            {msg.includes('\n')
+              ? <p className="msg once" id="msg2" key={msg}><b>{msg.split('\n')[0]}</b><span>{msg.split('\n')[1]}</span></p>
               : <p className="msg" id="msg2">{msg}</p>}
             {round.i < 5
               ? <Hand word={board.words[round.seq[round.i]][0]} round={round} stripRef={strip} dealt={flash.hand} onHover={setHover} onPlace={place} onHint={() => say('Tap a space above, or drag this word there.')} />
-              : <button className={`go${round.swapped ? '' : ' quiet'}`} id="finish" onClick={finishBlind}>Finish</button>}
+              : <button className={`go${swapsLeft(round) ? ' quiet' : ''}`} id="finish" onClick={finishBlind}>Finish</button>}
           </div>
         ) : (
           <div className="foot" id="play">

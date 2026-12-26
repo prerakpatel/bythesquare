@@ -70,7 +70,7 @@ h1 span:nth-child(4){font-weight:500}h1 span:nth-child(5){font-weight:650}h1 spa
 .chip.sel{z-index:4;--s:1.02;box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--plum)}
 .chip.still{transition:none}.chip.fixed{cursor:default}.chip.lock{cursor:default}.chip.lock svg{opacity:1}
 .chip.no>*{animation:shake .4s}
-/* Blind round: the padlock pops in as a word is placed. Once the swap is used, all five press shut, top to bottom. */
+/* Blind round: the padlock pops in as a word is placed. Once both swaps are used, all five press shut, top to bottom. */
 .chip.pinned svg{opacity:1;animation:pop .35s cubic-bezier(.2,.9,.3,1.5) both}
 .chip.sealed{animation:seal .34s calc(.22s + var(--n)*50ms) both}.chip.sealed svg{animation-delay:calc(.22s + var(--n)*50ms)}
 @keyframes seal{45%{scale:.965}}
