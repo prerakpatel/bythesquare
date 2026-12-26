@@ -198,7 +198,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-l
    give a little; on the shortest ones the flame also moves beside its title. */
 @media(max-height:799px){.app.done{padding-bottom:max(20px,calc(env(safe-area-inset-bottom,0px) + 14px))}
   .saved{width:44px;height:44px;margin-bottom:4px}.saved .ember{width:30px;height:30px}}
-@media(max-height:699px){.res.life{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:10px}.res.life p{grid-column:1/3}
+@media(max-height:699px){.res.life{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:10px}.res.life p{flex:0 0 100%}
   .saved{width:40px;height:40px;margin:0}.saved .ember{width:28px;height:28px}}
 @media(max-height:759px){.done .foot{gap:7px}.done .end{padding-block:4px 7px}.done .end+.strip+.end{padding-block:7px 4px}.done .w{font-size:18px;line-height:1.1}.done .d{line-height:1.2;margin:0}.done .strip{--pad:6px}}
 @media(max-height:655px){.app{padding-top:8px;gap:7px}.foot{gap:7px;min-height:116px}.go{min-height:46px}.card{min-height:276px;padding-block:7px}.res h2{font-size:22px}.res.top h2{font-size:26px}.pick button{min-height:92px;padding:8px}.pick svg{height:24px}.pick .lives{height:24px}.lives .ember{width:26px;height:26px}.pick b{margin-top:4px}.picking .d{display:none}}
@@ -207,6 +207,8 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-l
   .app{max-width:560px;gap:20px}h1{font-size:54px}.sub,.status,.end{font-size:17px}.card{max-height:640px;padding:14px 16px}
   .w,.done .w,.app.lost .w{font-size:28px}.d,.done .d,.app.lost .d{font-size:16px}.msg,.res p,.link{font-size:17px}.go{min-height:58px;font-size:21px}.sheet{max-width:440px}
 }
+@media(min-width:600px) and (min-height:760px) and (max-height:899px) and (max-aspect-ratio:1/1){.app.done{gap:14px;padding-bottom:24px}.app.done .w{font-size:22px;line-height:1.1}.app.done .d{font-size:15px;line-height:1.2}
+  .res.life{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:10px}.res.life p{flex:0 0 100%}.saved{margin:0}}
 /* Wider than tall (open flat, or a phone on its side): two pages, the strip on the left and the
    controls on the right, so a fold down the middle falls in the gap between them. */
 @media(min-width:560px) and (min-aspect-ratio:1/1){
